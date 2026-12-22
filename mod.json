@@ -2,13 +2,13 @@
   "$schema": "https://gamiseus.github.io/schemas/mod.schema.json",
   "schema_version": 1,
   "id": "snafu",
-  "name": "SNAFU: Situation Normal, All Fixed Up",
+  "name": "SNAFU",
   "version": "0.1.0",
   "game_version": ">=1.0",
   "authors": [
     "MnB Community"
   ],
-  "description": "Unofficial fixes for bugs in Mud and Blood itself, made by the community. Fixes only: no new content and no balance changes.",
+  "description": "Situation Normal, All Fixed Up: Unofficial fixes for bugs in Mud and Blood itself, made by the community. Fixes only: no new content and no balance changes.",
   "category": "Core",
   "tags": [
     "Fixes",
