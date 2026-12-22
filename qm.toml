@@ -1,0 +1,23 @@
+#:schema https://gamiseus.github.io/schemas/qm.schema.json
+
+[manifest]
+version = "0.1.0"
+
+[publish]
+repository = "MnB-Community/SNAFU"
+asset = "SNAFU.zip"
+summary = "Unofficial community fixes for bugs in Mud and Blood itself. No new content, no balance changes."
+
+# The Sdkfz 222 armored car never fires. Its 20 mm gun only shoots while `coax` is 1, and 1.0
+# spawns it with 0 (0.5.3b had 1). The pattern stays inside spawnSdkfz222 and wants the 0, so once
+# the game is fixed it matches nothing and this patch can go.
+[[patches]]
+[patches.regex]
+id = "snafu:sdkfz222_gun"
+group = "Vehicles"
+target = "includes/urb_engine.lua"
+pattern = 'function spawnSdkfz222\(\)[^\n]*(?:\n(?:[ \t\rp][^\n]*)?)*?\n[ \t]*player\.deployedVehicles\[#player\.deployedVehicles\]\.coax = (?P<coax>0)\b'
+root_capture = "coax"
+position = "at"
+payload = "1"
+times = 1
