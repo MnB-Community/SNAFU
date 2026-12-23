@@ -1,7 +1,7 @@
 #:schema https://gamiseus.github.io/schemas/qm.schema.json
 
 [manifest]
-version = "0.1.1"
+version = "0.1.2"
 
 [publish]
 repository = "MnB-Community/SNAFU"
@@ -20,4 +20,79 @@ pattern = 'function spawnSdkfz222\(\)[^\n]*(?:\n(?:[ \t\rp][^\n]*)?)*?\n[ \t]*pl
 root_capture = "coax"
 position = "at"
 payload = "1"
+times = 1
+
+# The Omaha landing gives each of the six men one random perk, over whatever he had. The squad stays
+# when the Campaign starts over (NG+, a lost war), so its earned perks were wiped there. A man with
+# perks now keeps them; a new man still gets his one.
+[[patches]]
+[patches.regex]
+id = "snafu:landing_keeps_perks"
+group = "Campaign"
+target = "includes/urb_engine.lua"
+pattern = 'player\.deployedTroops\[(?P<man>[1-6])\]\.perks = (?P<perks>\{randNbr\(21\)\})'
+root_capture = "perks"
+position = "at"
+payload = "#(player.deployedTroops[${man}].perks or {}) > 0 and player.deployedTroops[${man}].perks or {randNbr(21)}"
+times = 6
+
+# A soldier the player does not control who picks up actionable intel gets an alarm kit. That may be
+# intended, so this is an option (config.toml), off by default. On, he carries the intel and drops it
+# when he dies.
+[[patches]]
+[patches.regex]
+id = "snafu:ai_keeps_intel"
+group = "Loot"
+target = "includes/urb_engine.lua"
+pattern = 'loot == "actionableIntel"\) then[^\n]*\n(?:[^\n]*\n){1,4}?[ \t]*(?P<add>dude\.alarmKit = dude\.alarmKit\+1)'
+root_capture = "add"
+position = "at"
+payload = "if QM and QM.settings and QM.settings.snafu and QM.settings.snafu.keep_intel then dude.actionableIntel = dude.actionableIntel+1 else $add end"
+times = 1
+
+# A soldier the player does not control who picks up a Leuchtpistole gets its shots as a number of
+# pistols, and no shots. He could not fire it and dropped that many empty ones when he died.
+[[patches]]
+[patches.regex]
+id = "snafu:ai_leuchtpistole_shots"
+group = "Loot"
+target = "includes/urb_engine.lua"
+pattern = 'dude\.(?P<field>leuchtPistole) = lootage\.argument'
+root_capture = "field"
+position = "at"
+payload = "leuchtPistoleShot"
+times = 1
+
+# Sarge taken into the squad with Take Charge (Mazocore) crashes the game when he is promoted: his
+# class has no skills or weapons to show. A class without them now gets the choice of a speciality.
+[[patches]]
+[patches.regex]
+id = "snafu:sarge_promotion"
+group = "Mazocore"
+target = "includes/urb_engine.lua"
+pattern = 'if\((?P<spec>player\.deployedTroops\[convertedId\(idz\)\]\.spec) == ""(?P<add>)\) then[ \t]*\r?\n[^\n]*\n[ \t]*specDisplay = 1'
+root_capture = "add"
+position = "at"
+payload = ' or not _G[${spec}.."_skill_1"]'
+times = 1
+
+# Sarge crashes the game when he fires a flare, a Leuchtpistole or a mortar. His pictures for it are
+# among the game's files but are never loaded. The pattern is his whole block of pictures from the
+# smoking ones on, so it matches nothing once they are added there.
+[[patches]]
+[patches.regex]
+id = "snafu:sarge_pictures"
+group = "Mazocore"
+target = "main.lua"
+pattern = '(?P<smoke>sarge_smoking2 = love\.graphics\.newImage\("sprites/sarge_smoke2\.png"\))[ \t]*\r?\n(?:[^\n]*(?:sarge_reload|sarge_unjam|sarge_attack|--sarge_fire|for z|end)[^\n]*\n|[ \t]*(?:--[^\n]*)?\r?\n){1,16}[ \t]*sarge_dead ='
+root_capture = "smoke"
+position = "after"
+payload = """
+
+  for z=1, 7, 1 do
+    _G["sarge_flare"..z] = love.graphics.newImage("sprites/sarge_flare"..z..".png")
+  end
+  for z=1, 4, 1 do
+    _G["sarge_mortar"..z] = love.graphics.newImage("sprites/sarge_mortar"..z..".png")
+  end"""
 times = 1

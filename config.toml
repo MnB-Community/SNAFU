@@ -1,0 +1,8 @@
+name = "SNAFU"
+
+[[options]]
+id = "keep_intel"
+label = "AI Soldiers Keep Intel"
+type = "checkbox"
+default = false
+description = "Germans and allied AI soldiers who pick up intel keep it. Off: it becomes an alarm kit, as in the game."
