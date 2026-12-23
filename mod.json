@@ -3,13 +3,16 @@
   "schema_version": 1,
   "id": "snafu",
   "name": "SNAFU",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "game_version": ">=1.0",
   "authors": [
     "MnB Community"
   ],
-  "description": "Situation Normal, All Fixed Up: Unofficial fixes for bugs in Mud and Blood itself, made by the community. Fixes only: no new content and no balance changes.",
+  "description": "Situation Normal, All Fixed Up: Unofficial fixes for bugs in Mud and Blood itself, made by the community. Only fixes for the game as it is. Some change the balance, and each of those can be switched on or off.",
   "category": "Core",
+  "qm_features": [
+    "config_submenus"
+  ],
   "tags": [
     "Fixes",
     "Stability",

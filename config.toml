@@ -1,8 +1,1829 @@
 name = "SNAFU"
 
 [[options]]
+id = "menu_on"
+label = "Balance Fixes"
+type = "submenu"
+description = "Clear faults of the game whose fix changes how it plays. All on; switch off any you do not want."
+
+[[options]]
+id = "menu_on_vehicles"
+label = "Vehicles"
+type = "submenu"
+description = "Clear faults of the game whose fix changes how it plays. All on; switch off any you do not want."
+submenu = "menu_on"
+
+[[options]]
+id = "sdkfz222_gun"
+label = "Sdkfz 222 Fires"
+type = "checkbox"
+default = true
+description = "The German armored car fires its 20 mm gun. Off: it aims but never fires, as in the game."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "turret_guns_right"
+label = "Turret Guns Fire to the Right"
+type = "checkbox"
+default = true
+description = "Tank turrets also fire at vehicles to their right. Off: only at those to their left."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "flak30_gun"
+label = "Flak 30 Fires"
+type = "checkbox"
+default = true
+description = "The Flak 30 fires. Off: its gun points down the screen and never fires."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "boarding_ambush"
+label = "Boarding Springs No Ambush"
+type = "checkbox"
+default = true
+description = "Manning a vehicle leaves far ambush sites alone. Off: it can spring every ambush on the map."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "sabotage_blitzes"
+label = "Sabotage Stops All Blitzes"
+type = "checkbox"
+default = true
+description = "Partisan Sabotage stops motorcycle, Goliath and Panzer blitzes too. Off: they can still come."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "crucible_vehicles"
+label = "The Crucible Spares Vehicles"
+type = "checkbox"
+default = true
+description = "The Crucible leaves your Stuart, jeep and truck on the map. Off: it can remove them."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "rear_armour"
+label = "Tigers Weak From Behind"
+type = "checkbox"
+default = true
+description = "Tigers and Churchills never deflect hits from behind. Off: they deflect half of those too."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "opel_passenger_drives"
+label = "Opel Passengers Take the Wheel"
+type = "checkbox"
+default = true
+description = "A passenger drives on when an Opel's driver is shot. Off: they all stay seated in the truck."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "tank_traps_classic"
+label = "Tank Traps Always Stop Tanks"
+type = "checkbox"
+default = true
+description = "In Classic and Trench every tank trap stops a tank. Off: tanks often crush it and drive on."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "guns_without_engine"
+label = "Guns Have No Engine"
+type = "checkbox"
+default = true
+description = "Guns, launchers and carts take no engine or fuel tank hits. Off: some of them do."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "fifty_destroyed"
+label = ".50 Destroyed and Repaired"
+type = "checkbox"
+default = true
+description = "A broken .50 is abandoned until a full repair rebuilds it. Off: it stays broken."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "naval_gun_crew"
+label = "No Crew Out of the Naval Gun"
+type = "checkbox"
+default = true
+description = "A hit naval gun is not abandoned by its crew. Off: men can appear beside it."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "puma_gunner"
+label = "German Gunners Bail Out Too"
+type = "checkbox"
+default = true
+description = "A gunner leaves an abandoned vehicle by himself. Off: only when the driver lives."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "jeep_fire"
+label = "Jeep Crews Leave a Fire"
+type = "checkbox"
+default = true
+description = "The crew of a jeep gets out when it stands in a fire. Off: they stay seated."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "wespe_moves_itself"
+label = "Wespe Moves Itself"
+type = "checkbox"
+default = true
+description = "A Wespe that changes position moves itself. Off: it moves the newest vehicle, even yours."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "weasel_supplies"
+label = "Weasel Finds Your Squad"
+type = "checkbox"
+default = true
+description = "A Weasel brings its supplies to your squad. Off: it drives on to the Germans."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "engineer_repair"
+label = "Engineers Repair by Experience"
+type = "checkbox"
+default = true
+description = "Experienced engineers and sappers repair more with a toolbox. Off: no more than anyone else."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "abandoned_stuart"
+label = "Abandoned Stuart Frees the Call"
+type = "checkbox"
+default = true
+description = "You can call a Stuart while an abandoned one stands there. Off: it blocks the next call."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "halftrack_ambulance"
+label = "Halftrack Ambulance Heals"
+type = "checkbox"
+default = true
+description = "In Classic a halftrack ambulance heals as often as a real one. Off: only when idle for long."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "flames_empty_vehicles"
+label = "Flamethrowers Drive Out Crews"
+type = "checkbox"
+default = true
+description = "Flamethrowers empty enemy guns and open vehicles they hit. Off: only fires do, as in the game."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "gassed_crews_obey"
+label = "Gassed Crews Stay Under Control"
+type = "checkbox"
+default = true
+description = "In Classic, crews driven out by gas still take your orders. Off: they act on their own, as in the game."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "damaged_tanks_abandoned"
+label = "Crews Leave Damaged Tanks First"
+type = "checkbox"
+default = true
+description = "The more a tank is damaged, the likelier its crew leaves it. Off: undamaged tanks are left most."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "mines_hit_vehicle"
+label = "AT Mines Hit What Sets Them Off"
+type = "checkbox"
+default = true
+description = "A plain AT mine hits the vehicle that sets it off. Off: it is only grazed when it passes to the side."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "roer_banks"
+label = "Vehicles Keep Their Roer Bank"
+type = "checkbox"
+default = true
+description = "At the Roer, a vehicle picks one bank and stays on it. Off: it changes banks at random, as in the game."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "vehicle_mg_finishes_wounded"
+label = "Vehicle MG Kills Are Counted"
+type = "checkbox"
+default = true
+description = "A wounded man killed by a vehicle's machine gun leaves a body and counts. Off: he vanishes."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "vehicle_mg_gib_counts"
+label = "Blown Apart Officers Give XP"
+type = "checkbox"
+default = true
+description = "An officer blown apart by a vehicle's machine gun gives his experience. Off: nothing."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "second_turret_friends"
+label = "Halftracks Spare Friends"
+type = "checkbox"
+default = true
+description = "A halftrack's second gun never fires at its own men. Off: it can when the target changes."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "launchers_need_crew"
+label = "Rocket Launchers Need a Crew"
+type = "checkbox"
+default = true
+description = "A Nebelwerfer or Land Mattress without a crew does not fire at vehicles. Off: it does."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "converted_halftrack_gun"
+label = "Converted Halftrack Has No MG"
+type = "checkbox"
+default = true
+description = "A converted halftrack takes no gunner for the machine gun it gave up. Off: he gets in and fires it."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "no_main_gun"
+label = "M20 and Flak 30 Main Gun"
+type = "checkbox"
+default = true
+description = "M20 and Flak 30 have no main gun to lose. Off: it is reported destroyed while they fire on."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "repair_keeps_time"
+label = "Repair Keeps the Recall"
+type = "checkbox"
+default = true
+description = "A full repair keeps a vehicle's time left and turret angle. Off: its time starts anew."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "repair_parts"
+label = "Repair Broken Parts Any Time"
+type = "checkbox"
+default = true
+description = "Outside Classic, broken parts can be repaired on a vehicle at full health. Off: nothing to repair."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "pak36_empty_vehicles"
+label = "Pak 36 Ignores Empty Vehicles"
+type = "checkbox"
+default = true
+description = "A Pak 36 loads shaped charges only for crewed vehicles nearby. Off: for abandoned ones too."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "pak36_fire"
+label = "Fire Drives Off Pak 36 Crews"
+type = "checkbox"
+default = true
+description = "The crew of a Pak 36 leaves a gun that stands in a fire. Off: only the crews of other guns do."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "burning_gun"
+label = "No Manning a Burning Gun"
+type = "checkbox"
+default = true
+description = "Germans wait until the fire is out before they man a gun again. Off: they climb into the flames."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "puma_backs_off"
+label = "Hit Puma Backs Off"
+type = "checkbox"
+default = true
+description = "A Puma hit by an anti-tank round backs off. Off: a Puma that fires one does."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "cart_near_miss"
+label = "Near Misses Unload Horse Carts"
+type = "checkbox"
+default = true
+description = "Men get off a horse cart when a vehicle's burst just misses it. Off: they stay on it."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "teeth_moving_vehicle"
+label = "Tank Traps Break When Driven In"
+type = "checkbox"
+default = true
+description = "Only a vehicle driving into them breaks dragon's teeth and tank traps. Off: any vehicle near them."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "airburst_pak36"
+label = "Air Bursts Hit All Pak 36 Crews"
+type = "checkbox"
+default = true
+description = "Air bursts also hit the crew of a Pak 36 with a shaped charge loaded. Off: they are spared."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "airburst_open_guns"
+label = "Air Bursts Hit More Open Vehicles"
+type = "checkbox"
+default = true
+description = "Air bursts also hit the crews of Wespe, Nebelwerfer and Flakpanzer. Off: they are spared."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "fifty_hurts_armour"
+label = "Emplaced .50 Damages Vehicles"
+type = "checkbox"
+default = true
+description = "Bullets of the emplaced .50 damage light vehicles, as those of a jeep do. Off: they do no damage."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "launchers_finish_moves"
+label = "Land Mattress Finishes Its Move"
+type = "checkbox"
+default = true
+description = "In Classic, a Land Mattress you have sent somewhere gets there before it fires again."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "ambulance_frangible_near"
+label = "Ambulances Stop Bleeding Nearby"
+type = "checkbox"
+default = true
+description = "An ambulance stops frangible bleeding only within its reach. Off: it does so on the whole map."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "guns_near_the_able"
+label = "Downed Men Are Not the Front"
+type = "checkbox"
+default = true
+description = "You may place a .50 cal or Bofors near your soldiers even if a downed man lies far ahead of them."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "stuart_ribbon_once"
+label = "Hedgerow Ribbon Counts Once"
+type = "checkbox"
+default = true
+description = "A Stuart called by an officer stays 30, 60 or 90 s longer, as the ribbon says. Off: twice that."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "body_guns_short_way"
+label = "Body Guns Turn the Short Way"
+type = "checkbox"
+default = true
+description = "A standing StuG, Priest or towed gun turns to its target the short way. Off: at times nearly all round."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "pak36_charge_vehicles"
+label = "Pak 36 Saves Its Big Charge"
+type = "checkbox"
+default = true
+description = "A Pak 36 fires its shaped charge only at vehicles within 600 px. Off: at any target, men included."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "broken_launcher_silent"
+label = "Broken Launchers Stop Firing"
+type = "checkbox"
+default = true
+description = "A Nebelwerfer or Land Mattress with its main gun inoperable is silent. Off: it fires on."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "goliath_not_buttoned"
+label = "Bullets Do Not Button Goliaths"
+type = "checkbox"
+default = true
+description = "Bullets that hit a Goliath do not hold it up, as nobody sits in it. Off: they stop it for 5 seconds."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "menu_on_weapons"
+label = "Weapons"
+type = "submenu"
+description = "Clear faults of the game whose fix changes how it plays. All on; switch off any you do not want."
+submenu = "menu_on"
+
+[[options]]
+id = "tnt_crater_cover"
+label = "TNT Craters Give Cover"
+type = "checkbox"
+default = true
+description = "Craters of TNT and satchel charges give cover, as those of B-17 bombs. Off: they are flat."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "blast_fells_all_trees"
+label = "Blasts Fell All Trees"
+type = "checkbox"
+default = true
+description = "Explosives fell every tree and rock in reach. Off: every second one can stay."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "flamer_target_range"
+label = "Flamethrowers Close In"
+type = "checkbox"
+default = true
+description = "Flamethrower men close in to where the flame reaches. Off: they also spray from too far away."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "cone_across_zero"
+label = "No Blind Spot Straight Down"
+type = "checkbox"
+default = true
+description = "Flames, extinguishers and vehicles see what is straight below them. Off: they miss it."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "looted_incendiary_campaign"
+label = "Looted Incendiary Rounds"
+type = "checkbox"
+default = true
+description = "Looted incendiary rounds also work in the Campaign. Off: only in Classic."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "luftwaffe_fliegerfaust"
+label = "Luftwaffe Fliegerfausts"
+type = "checkbox"
+default = true
+description = "Some Luftwaffe soldiers carry a Fliegerfaust, which they can fire and you can loot."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "faust_reveals"
+label = "Panzerfausts Reveal the Shooter"
+type = "checkbox"
+default = true
+description = "A German who fires a Panzerfaust or Panzerschreck is spotted, as one who fires a rifle is."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "at_rifle_doubled"
+label = "No Doubled Anti-Tank Rifles"
+type = "checkbox"
+default = true
+description = "A set up anti-tank rifle is folded before it is dropped. Off: it is doubled."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "at_rifle_aims_first"
+label = "Anti-Tank Rifles Aim First"
+type = "checkbox"
+default = true
+description = "An anti-tank rifle set up in a burst is aimed first. Off: it fires at once."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "rifle_grenade_needs_rifle"
+label = "Rifle Grenades Need a Rifle"
+type = "checkbox"
+default = true
+description = "Rifle grenades need a gun that can fire them. Off: in Classic any gun does at infantry."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "grenades_out_of_workshops"
+label = "Grenades Leave Workshops"
+type = "checkbox"
+default = true
+description = "Grenades thrown in a workshop or tobruk get outside. Off: they hit the wall in front."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "jam_ends_with_mission"
+label = "Jams End With the Mission"
+type = "checkbox"
+default = true
+description = "Jammed guns are cleared between missions. Off: a jam goes into the next battle."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "flames_end_with_flamethrower"
+label = "Flames End With the Fuel"
+type = "checkbox"
+default = true
+description = "Flames stop when the flamethrower is used up. Off: they last up to 4 seconds more."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "ap_rounds_work"
+label = "Armor Piercing Rounds Work"
+type = "checkbox"
+default = true
+description = "Bought AP rounds work, looted ones on all cover. Off: only looted ones, on round cover."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "match_ammo_range"
+label = "Match Rounds Reach Further"
+type = "checkbox"
+default = true
+description = "Match grade rounds add 5% range, as their text says. Off: they take 5% away."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "at_rifle_near_miss"
+label = "Anti-Tank Near Misses Scare"
+type = "checkbox"
+default = true
+description = "A near miss of an anti-tank rifle costs the man morale. Off: it does nothing."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "mortarman_beside_friend"
+label = "Mortarmen Use Their Rifle"
+type = "checkbox"
+default = true
+description = "A mortarman with a friend close by uses his rifle. Off: he does nothing."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "incendiary_misses"
+label = "Incendiary Misses Start Fires"
+type = "checkbox"
+default = true
+description = "Incendiary rounds that miss can start a small fire where they land (5%), as their text says."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "bazooka_far_vehicle"
+label = "Bazookas Ignore Far Vehicles"
+type = "checkbox"
+default = true
+description = "A vehicle too far to shoot at no longer holds up a bazooka man. Off: he stands idle."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "snipers_reach_guns"
+label = "Snipers Reach Spotted Guns"
+type = "checkbox"
+default = true
+description = "Your snipers fire at spotted guns and vehicles at any range, as at men. Off: only within 1000 px."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "faust_depot_sight"
+label = "Panzerfausts Need to See Supplies"
+type = "checkbox"
+default = true
+description = "Germans fire Panzerfausts at supply depots and HQ tents only when they can see them."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "german_mortar_cover"
+label = "No Mortar Fire Under Cover"
+type = "checkbox"
+default = true
+description = "German mortars under tents, trees and nets do not fire at vehicles. Off: they do."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "burst_on_living_targets"
+label = "Bursts Stay on Living Targets"
+type = "checkbox"
+default = true
+description = "Machine gun bursts jump only to enemies alive and in sight. Off: also to the dead and unseen."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "menu_on_soldiers"
+label = "Soldiers"
+type = "submenu"
+description = "Clear faults of the game whose fix changes how it plays. All on; switch off any you do not want."
+submenu = "menu_on"
+
+[[options]]
+id = "landing_keeps_perks"
+label = "Perks Survive the Landing"
+type = "checkbox"
+default = true
+description = "The squad keeps its perks in NG+ and after a lost war. Off: Omaha swaps them for one random perk."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "crate_commando_frags"
+label = "Commandos Carry Frags"
+type = "checkbox"
+default = true
+description = "Commandos from crates and Hasty Defense carry frags. Off: these come without."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "throw_not_cut_off"
+label = "Throws Are Not Cut Off"
+type = "checkbox"
+default = true
+description = "A burst that ends no longer stops the man's next throw. Off: the throw can be lost."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "launcher_with_at_rifle"
+label = "Throws From a Set Up Gun"
+type = "checkbox"
+default = true
+description = "Men behind an anti-tank rifle or bipod can throw and fire launchers. Off: they never finish."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "burning_man_stops"
+label = "Burning Men Stop Their Shot"
+type = "checkbox"
+default = true
+description = "A burning man drops his throw or launcher shot. Off: he still finishes it."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "burnt_men_counted"
+label = "Burnt Men Count"
+type = "checkbox"
+default = true
+description = "Men who burn to death count as kills and casualties. Off: nobody counts them."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "observer_reloads"
+label = "Observers Reload"
+type = "checkbox"
+default = true
+description = "A man at an observation post reloads and clears jams. Off: he never finishes."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "ss_blitz_snipers"
+label = "Blitz Snipers Stay Snipers"
+type = "checkbox"
+default = true
+description = "Classic's SS and Fallschirmjager blitzes keep their snipers. Off: they get other guns."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "ss_get_their_guns"
+label = "SS Men Get Their Own Guns"
+type = "checkbox"
+default = true
+description = "SS men get the machine guns and G43s rolled for them. Off: the last man on the map does."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "burning_while_reloading"
+label = "Burning Stops Reloading"
+type = "checkbox"
+default = true
+description = "A man set on fire while reloading burns at once. Off: he reloads first, unharmed."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "frangible_ends"
+label = "Frangible Wounds Are Treated"
+type = "checkbox"
+default = true
+description = "Bleeding from frangible rounds ends with the mission. Off: it goes on in the next one."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "replacement_perks"
+label = "Replacements Have A Perk"
+type = "checkbox"
+default = true
+description = "Replacements who come during a battle have a perk like all others. Off: they have none."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "tree_edge_targets"
+label = "Shoot Enemies at Tree Edges"
+type = "checkbox"
+default = true
+description = "Soldiers shoot at enemies they see at the edge of trees. Off: they stare at them and hold fire."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "hidden_enemy_beside"
+label = "Notice Hidden Enemies Close By"
+type = "checkbox"
+default = true
+description = "An idle soldier notices a hidden enemy right beside him. Off: only one who aims or reloads does."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "burning_speed"
+label = "Own Speed Back After a Fire"
+type = "checkbox"
+default = true
+description = "A man who was on fire walks at his own speed again. Off: he keeps the speed of a burning man."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "extinguisher_when_able"
+label = "Extinguishers Not Wasted"
+type = "checkbox"
+default = true
+description = "Germans and AI men use an extinguisher only when able and near enough. Off: they often waste it."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "depot_distance"
+label = "Germans Judge Depot Distance"
+type = "checkbox"
+default = true
+description = "Germans flare supply depots and throw no grenade from right beside one. Off: the other way round."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "at_men_fight_infantry"
+label = "AT Men Also Fight Infantry"
+type = "checkbox"
+default = true
+description = "AT men fight infantry while a vehicle is near but out of sight. Off: they stand idle."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "sniper_experienced"
+label = "Snipers Pick Your Veterans"
+type = "checkbox"
+default = true
+description = "German snipers aim at the most experienced soldier they see. Off: at the first one in the list."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "zombies_charge_vehicles"
+label = "Zombies Do Not Shoot Vehicles"
+type = "checkbox"
+default = true
+description = "Zombies walk up to vehicles. Off: they fire rifles, grenades and Panzerfausts at them."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "melee_skill"
+label = "Melee Leaves Gun Skill Alone"
+type = "checkbox"
+default = true
+description = "The skill Germans fight hand to hand with counts from the first blow and no longer changes their aim."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "panic_runs_back"
+label = "Panicking Men Run Back"
+type = "checkbox"
+default = true
+description = "A panicking man runs back from where he stands. Off: he may run on towards the enemy."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "no_aim_at_the_dead"
+label = "No Fire at Men Blown Apart"
+type = "checkbox"
+default = true
+description = "Soldiers stop firing at a man who was blown apart. Off: they fire at the bottom of the map."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "panic_reads_no_leaflets"
+label = "No Leaflets While Panicking"
+type = "checkbox"
+default = true
+description = "Panicking soldiers do not stop to read leaflets. Off: they do."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "hold_not_burning"
+label = "Hold Spares Burning Men"
+type = "checkbox"
+default = true
+description = "H (hold) does not stop a burning soldier. Off: he stands still in flames."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "stops_to_fire"
+label = "Stop to Fire on Your Order"
+type = "checkbox"
+default = true
+description = "A man you order to fire a bazooka or rifle grenade stops for it, as for a frag, and does not walk on."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "zombies_unarmed"
+label = "Zombies Only Use Their Claws"
+type = "checkbox"
+default = true
+description = "Zombies do not pick up loot, take nothing from depots and do not use flamethrowers."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "fires_behind_walls"
+label = "No Extinguishing Through Walls"
+type = "checkbox"
+default = true
+description = "An extinguisher only puts out fires and men in its line of sight, as a blast only hurts those."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "downed_man_burns_lying"
+label = "Downed Men Burn Lying Down"
+type = "checkbox"
+default = true
+description = "A downed man who catches fire stays down, instead of getting up and running about in flames."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "bacon_strips"
+label = "Bacon Strips Work"
+type = "checkbox"
+default = true
+description = "Mud that puts out a fire gives the medal too, and its 50% to put himself out works, once per fire."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "menu_on_skills"
+label = "Skills And Loot"
+type = "submenu"
+description = "Clear faults of the game whose fix changes how it plays. All on; switch off any you do not want."
+submenu = "menu_on"
+
+[[options]]
+id = "ai_leuchtpistole_shots"
+label = "Looted Leuchtpistole Works"
+type = "checkbox"
+default = true
+description = "AI soldiers who loot one can fire it. Off: they get as many empty pistols as it had shots."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "hidden_crates_stay"
+label = "German Crates Stay"
+type = "checkbox"
+default = true
+description = "German crates stay until they are found. Off: they vanish after 16 minutes."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "supply_drop_on_map"
+label = "Supply Drops Land on the Map"
+type = "checkbox"
+default = true
+description = "Supply drops always land on the map. Off: near its ends they can land outside."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "contact_frag_dropped"
+label = "Dead Men Drop All They Carry"
+type = "checkbox"
+default = true
+description = "The fallen also drop a looted Fliegerfaust or contact frag. Off: these are lost."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "ai_swaps_loot_once"
+label = "AI Soldiers Swap Loot Once"
+type = "checkbox"
+default = true
+description = "AI soldiers pause after taking an item. Off: they can swap two items back and forth."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "med_kit_in_hand"
+label = "Kits Must Be in Hand"
+type = "checkbox"
+default = true
+description = "A med kit or toolbox that was put down cannot be used. Off: an open prompt still works."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "no_pickup_while_throwing"
+label = "No Pickup During a Throw"
+type = "checkbox"
+default = true
+description = "A man finishes his throw before he takes an item. Off: the thrown item is doubled."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "mine_detector_range"
+label = "Mine Detector Has a Range"
+type = "checkbox"
+default = true
+description = "A sapper's detector only finds mines within its range. Off: on the whole map."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "timed_skills_end"
+label = "Skills End With the Mission"
+type = "checkbox"
+default = true
+description = "Flamethrower, camouflage and supply box end with the mission. Off: the rest is carried on."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "smoke_skill_thrown"
+label = "Smoke Skill Spares Loot"
+type = "checkbox"
+default = true
+description = "The smoke skill leaves a looted smoke grenade alone. Off: it uses it up."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "pioneer_five_mines"
+label = "Pioneers Carry Five Mines"
+type = "checkbox"
+default = true
+description = "A combat pioneer can carry up to five HE mines. Off: only one."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "boys_rifle_loaded"
+label = "Boys Rifles Come Loaded"
+type = "checkbox"
+default = true
+description = "Boys rifles from the Weasel and AI opened crates have 10 rounds. Off: none."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "extinguisher_not_lost_pinned"
+label = "New Extinguishers Are Kept"
+type = "checkbox"
+default = true
+description = "An extinguisher taken while the last one sprays is kept. Off: it is lost."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "perk_loot_loaded"
+label = "Perk Loot Comes Loaded"
+type = "checkbox"
+default = true
+description = "Launchers and rifles from the Loot Enthusiast perk have rounds. Off: they are empty."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "ai_shrek_rocket"
+label = "AI Panzerschrecks Stay Loaded"
+type = "checkbox"
+default = true
+description = "A Panzerschreck taken by an AI soldier keeps its rocket. Off: the rocket is lost."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "johnson_lmg"
+label = "Johnson LMG in the Loot"
+type = "checkbox"
+default = true
+description = "The Johnson light machine gun turns up as a very rare Allied gun (1 in 200)."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "german_depot_list"
+label = "Germans Use the Whole Depot"
+type = "checkbox"
+default = true
+description = "Germans at a supply depot can take all it holds, more of it later in the war, not just five items."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "fortify_told"
+label = "Failed Fortify Costs Nothing"
+type = "checkbox"
+default = true
+description = "The skill is kept when a place cannot be fortified. Off: it is used up for nothing."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "trench_rank_reached"
+label = "Trench Rank When Bar Is Full"
+type = "checkbox"
+default = true
+description = "A Trench promotion comes when the shown xp is reached. Off: it takes one point more."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "assassination"
+label = "Assassination Works"
+type = "checkbox"
+default = true
+description = "Assassination triples the damage of the next hit in close combat. Off: the skill does nothing."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "observer_uses_items"
+label = "Observers Use Their Gear"
+type = "checkbox"
+default = true
+description = "An observing man can fire flares, throw grenades and use launchers. Off: he never gets to it."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "bomb_once"
+label = "One Strike For Each Cooldown"
+type = "checkbox"
+default = true
+description = "While a radioman calls, his bomb and artillery are locked. Off: he can call a second strike."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "refused_stuart"
+label = "Refused Vehicles Cost Nothing"
+type = "checkbox"
+default = true
+description = "Calling a Stuart or jeep while one is there costs no cooldown. Off: it costs 5 minutes."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "spirit_gets_up"
+label = "Healed Men Get Up"
+type = "checkbox"
+default = true
+description = "A downed man healed by Spirit of the 29th or morphine gets up. Off: he stays down."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "mark_target_cooldown"
+label = "Mark Target Costs When Used"
+type = "checkbox"
+default = true
+description = "Mark Target only costs its cooldown once a target is marked. Off: the button alone costs it."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "electronic_warfare_station"
+label = "One Warfare Station Is Enough"
+type = "checkbox"
+default = true
+description = "One Electronic Warfare station gives the 5% chance to reveal all enemies. Off: it takes two."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "first_trench_depot"
+label = "Depot Odds at Trench One"
+type = "checkbox"
+default = true
+description = "A supply depot at your first trench has the lowest odds for loot (5%) instead of those of the third (15%)."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "depot_alarm_kit"
+label = "Alarm Kits From the Depot"
+type = "checkbox"
+default = true
+description = "\"An alarm kit\" from a depot is one, not a Blendkorper. Needs Germans Use the Whole Depot."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "move_cancels_pickup"
+label = "New Orders Cancel a Pickup"
+type = "checkbox"
+default = true
+description = "A man sent to grab an item and then sent elsewhere does not grab what lies at the new place."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "counter_intel_hits_callers"
+label = "Counter Intel Hits the Callers"
+type = "checkbox"
+default = true
+description = "Counter Intelligence drops a German support call on those who made it. Off: about 1200 px further on."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "menu_on_conditions"
+label = "Battle Conditions And Maps"
+type = "submenu"
+description = "Clear faults of the game whose fix changes how it plays. All on; switch off any you do not want."
+submenu = "menu_on"
+
+[[options]]
+id = "dday_condition_vehicle"
+label = "Condition Vehicles on D-Day"
+type = "checkbox"
+default = true
+description = "Motorized Infantry and Stray Cat bring their vehicle on D-Day too. Off: it never comes there."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "standardization_all_guns"
+label = "Standardization Takes All Guns"
+type = "checkbox"
+default = true
+description = "Standardization also takes the MG15 and the MP41. Off: these are overlooked."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "butter_bar_after_flanking"
+label = "Butter Bar After Flanking"
+type = "checkbox"
+default = true
+description = "Butter Bar drawn after flanking brings its lieutenant. Off: nobody comes and the map gives 0 xp."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "reroll_applies_once"
+label = "Tactical Advantage Applies Once"
+type = "checkbox"
+default = true
+description = "Rerolled conditions count once. Off: bonuses and the change of map length count twice."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "max_health_given_back"
+label = "Rations Give Back Max Health"
+type = "checkbox"
+default = true
+description = "After flanking, max health returns to what it was. Off: K Rations or Warm Meal can change it for good."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "reroll_before_first_attempt"
+label = "No Reroll After A Retreat"
+type = "checkbox"
+default = true
+description = "Tactical Advantage is locked after the first try, as its text says. Off: it is open once more."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "rear_echelon"
+label = "Rear Echelon Thins The Germans"
+type = "checkbox"
+default = true
+description = "Rear Echelon removes one German for each day behind. Off: it does nothing, as in the game."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "counterattack_mortars"
+label = "Your Mortars Hold Their Fire"
+type = "checkbox"
+default = true
+description = "In a counterattack only German mortars shell your line. Off: your own mortar men do it too."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "pinch_maneuver"
+label = "Pinch Maneuver Removes Ten"
+type = "checkbox"
+default = true
+description = "Pinch Maneuver removes 10 fortifications. Off: it strips the map of sandbags and trenches, as in the game."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "day_of_defeat"
+label = "Day Of Defeat Lowers Morale"
+type = "checkbox"
+default = true
+description = "Day of Defeat takes its 5 morale from the Germans. Off: they get the Allied bonus instead."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "zb60_off_the_ramp"
+label = "No Gun At The D-Day Ramp"
+type = "checkbox"
+default = true
+description = "On D-Day the ZB60 and tobruks keep away from the ramp. Off: one can stand right beside it."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "classic_without_conditions"
+label = "No Hidden Conditions In Classic"
+type = "checkbox"
+default = true
+description = "Classic ignores battle conditions it never shows. Off: two of them can still apply unseen."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "air_superiority_counterattack"
+label = "Air Superiority Also In Counters"
+type = "checkbox"
+default = true
+description = "Air Superiority stops the German strafes of a counterattack too. Off: they come all the same."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "link_up_made"
+label = "Link Up Counts Once Made"
+type = "checkbox"
+default = true
+description = "A retreat after the link up costs no extra days and keeps it. Off: it is lost, as in the game."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "no_jagers_from_the_sea"
+label = "No Germans From The Sea"
+type = "checkbox"
+default = true
+description = "On D-Day no Jägers of the last campaign come from behind. Off: they can come out of the water."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "maverick_once"
+label = "Maverick's Planes Come Once"
+type = "checkbox"
+default = true
+description = "Maverick gives its three planes once a map. Off: every new attempt adds three more, as in the game."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "earned_trust_once"
+label = "Earned Trust Doubles Once"
+type = "checkbox"
+default = true
+description = "Each man loses twice the morale for a casualty. Off: it doubles again for every man nearby."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "ambush_start_line"
+label = "No Ambush at the Start Line"
+type = "checkbox"
+default = true
+description = "On new maps, ambushes and barbed wire keep off the start line. Off: some stand right there."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "last_stand_bunker"
+label = "Last Stand Bunker of Concrete"
+type = "checkbox"
+default = true
+description = "On new maps, the last stand bunker blocks sight and takes hits like concrete. Off: one hit ends it."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "bridge_naval_gun"
+label = "Bridges Clear Naval Guns"
+type = "checkbox"
+default = true
+description = "On new maps, a bridge that clears a naval gun's bunker removes the gun too. Off: it stays behind."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "rain_under_roofs"
+label = "Rain Stays Out of Houses"
+type = "checkbox"
+default = true
+description = "Rain does not put out fires inside houses. Off: it does."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "crucible_keeps_tiger"
+label = "The Crucible Keeps the Tiger"
+type = "checkbox"
+default = true
+description = "With Tiger Hunt, The Crucible leaves the Tiger on the map. Off: it can remove it."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "crucible_clears_all"
+label = "The Crucible Clears All Armor"
+type = "checkbox"
+default = true
+description = "The Crucible removes every German vehicle. Off: it can leave every second one standing."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "rations_for_newcomers"
+label = "Rations for Newcomers Too"
+type = "checkbox"
+default = true
+description = "Men who join during a mission get the max health of K Rations or Warm Meal too, until it ends."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "germans_whole_map"
+label = "Germans on the Whole Map"
+type = "checkbox"
+default = true
+description = "With Hail Mary or Tactical Opportunity the Germans are spread over the new length of the map."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "no_trench_in_water"
+label = "No Trenches in Water"
+type = "checkbox"
+default = true
+description = "Your engineers cannot dig a trench in a river or pond. Off: they can, as in the game."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "mazocore_friends_arrive"
+label = "Mazocore Friends Arrive With You"
+type = "checkbox"
+default = true
+description = "Allies of a battle condition join when you enter its sector. Off: they wait ahead among the Germans."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "menu_on_ribbons"
+label = "Ribbons"
+type = "submenu"
+description = "Clear faults of the game whose fix changes how it plays. All on; switch off any you do not want."
+submenu = "menu_on"
+
+[[options]]
+id = "ribbon_magnum_rounds"
+label = "Ribbon Gives Magnum Rounds"
+type = "checkbox"
+default = true
+description = "Guns that come with magnum rounds through a ribbon have them. Off: only their sound."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "special_operations_ribbon"
+label = "Special Operations Is Earned"
+type = "checkbox"
+default = true
+description = "Commandos called with TP count for the Special Operations ribbon. Off: it can never be earned."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "armory_ribbons"
+label = "Armory Mastery And Command"
+type = "checkbox"
+default = true
+description = "500 and 1000 weapon upgrades earn their ribbons. Off: only the first of the three can be earned."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "dday_honor_every_campaign"
+label = "D-Day Honor In Every Campaign"
+type = "checkbox"
+default = true
+description = "D-Day with Honor counts the dead of this campaign only. Off: those of the whole career."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "aachen_ribbons"
+label = "Aachen Ribbons Save Days"
+type = "checkbox"
+default = true
+description = "All three Aachen ribbons can save the day of a retreat. Off: Siegfried with Honor does it for one."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "ardenne_merit"
+label = "Ardenne Merit Brings Its Sherman"
+type = "checkbox"
+default = true
+description = "Ardenne with Merit gives its 20% for a Sherman. Off: the plain ribbon gives it, Merit nothing."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "brest_ribbons"
+label = "Brest Ribbons Give Their Damage"
+type = "checkbox"
+default = true
+description = "Brest ribbons raise explosion damage. Off: the Outskirts of Brest ribbons do it instead."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "roer_ribbon_morale"
+label = "Roer Ribbons Lift Your Men"
+type = "checkbox"
+default = true
+description = "The Roer ribbons restore the morale of the man who made the kill. Off: that of the dead German."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "assault_ribbon_called_men"
+label = "Assault Ribbon For Called Men"
+type = "checkbox"
+default = true
+description = "Men called with TP get the Assault Ribbon's +3 rifle skill too. Off: only those of the start."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "officers_without_rank"
+label = "Every Officer Gives Experience"
+type = "checkbox"
+default = true
+description = "Officers of blitzes and alarm kits give 500 xp when killed. Off: they give none."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "officer_dies_in_car"
+label = "Officers Shot In Cars Count"
+type = "checkbox"
+default = true
+description = "An officer shot in his staff car gives his experience and insignia. Off: he gives nothing."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "stlo_replacement"
+label = "St-Lo Uses No Other Replacement"
+type = "checkbox"
+default = true
+description = "A St-Lo ribbon replacement leaves the battle condition's alone. Off: it uses one of them up."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "artillery_kills_only"
+label = "Field Artillery Counts Kills Only"
+type = "checkbox"
+default = true
+description = "The Field Artillery ribbon counts Germans killed by shells, not every body on the map with each shell."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "sector_ribbons_on_time"
+label = "Sector Ribbons on the Last Map"
+type = "checkbox"
+default = true
+description = "A sector's ribbon comes when its last map is won, not a map later or earlier; Heart of Germany at 300."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "gallantry_in_trench"
+label = "Gallantry Ribbon in Trench"
+type = "checkbox"
+default = true
+description = "In Trench a rescue with the Gallantry ribbon gives your soldiers its 1 xp, as its message says."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "bronze_wings"
+label = "Lost Wings Turn Bronze"
+type = "checkbox"
+default = true
+description = "Failing the Airborne Challenge turns silver or gold wings bronze instead of taking them away."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "ribbon_spares_extinguisher"
+label = "Cologne Spares Extinguishers"
+type = "checkbox"
+default = true
+description = "The Cologne ribbon's chance not to use up a looted item also works for fire extinguishers."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "purple_heart_med_kit"
+label = "Purple Heart From a Med Kit"
+type = "checkbox"
+default = true
+description = "A downed man brought back with a med kit earns the Purple Heart, as from a medic."
+submenu = "menu_on_ribbons"
+
+[[options]]
+id = "menu_off"
+label = "Unsure Or Intended"
+type = "submenu"
+description = "Large changes, and things the game may well mean. All off; switch on what you like."
+
+[[options]]
+id = "menu_off_vehicles"
+label = "Vehicles"
+type = "submenu"
+description = "Large changes, and things the game may well mean. All off; switch on what you like."
+submenu = "menu_off"
+
+[[options]]
+id = "indirect_guns_minimum"
+label = "Artillery Spares Close Vehicles"
+type = "checkbox"
+default = false
+description = "Howitzers, Wespes and rocket launchers fire at vehicles only beyond 2000 px, as they do at men."
+submenu = "menu_off_vehicles"
+
+[[options]]
+id = "goliath_at_once"
+label = "Goliaths Go Off at Once"
+type = "checkbox"
+default = false
+description = "A Goliath with an enemy in its blast goes off at once. Off: it waits for a chance, and may drive on."
+submenu = "menu_off_vehicles"
+
+[[options]]
+id = "blocked_shot_no_push"
+label = "Blocked Tanks Push Nobody"
+type = "checkbox"
+default = false
+description = "An Allied vehicle too close to fire leaves the other one alone. Off: each try shifts the other's course."
+submenu = "menu_off_vehicles"
+
+[[options]]
+id = "classic_repairs_parts"
+label = "Classic Repairs Broken Parts"
+type = "checkbox"
+default = false
+description = "In Classic, repairing a vehicle to full health mends its broken parts too. Off: they stay broken."
+submenu = "menu_off_vehicles"
+
+[[options]]
+id = "open_vehicles_fire"
+label = "Fire Clears Open Vehicles"
+type = "checkbox"
+default = false
+description = "Fire also drives crews out of halftracks, 222, Flakpanzer, howitzers and Nebelwerfer. Off: they stay."
+submenu = "menu_off_vehicles"
+
+[[options]]
+id = "direct_hits_destroy"
+label = "Heavy Hits Destroy at Once"
+type = "checkbox"
+default = false
+description = "A direct hit by a howitzer shell, AT mine or precision shell destroys a vehicle at once half the time."
+submenu = "menu_off_vehicles"
+
+[[options]]
+id = "menu_off_weapons"
+label = "Weapons"
+type = "submenu"
+description = "Large changes, and things the game may well mean. All off; switch on what you like."
+submenu = "menu_off"
+
+[[options]]
+id = "bazooka_rifle"
+label = "Bazooka Men Use Their Rifle"
+type = "checkbox"
+default = false
+description = "Classic: bazooka men fire their rifle while they wait for the next rocket."
+submenu = "menu_off_weapons"
+
+[[options]]
+id = "flamethrower_first"
+label = "Flamethrower Before Reloading"
+type = "checkbox"
+default = false
+description = "A man with a flamethrower uses it on enemies close by before he reloads or unjams his rifle."
+submenu = "menu_off_weapons"
+
+[[options]]
+id = "satchel_reaches_trench"
+label = "Satchels Reach Into Trenches"
+type = "checkbox"
+default = false
+description = "No trench or other cover saves a man from a satchel charge that goes off right beside him."
+submenu = "menu_off_weapons"
+
+[[options]]
+id = "menu_off_soldiers"
+label = "Soldiers"
+type = "submenu"
+description = "Large changes, and things the game may well mean. All off; switch on what you like."
+submenu = "menu_off"
+
+[[options]]
+id = "hold_contact_frags"
+label = "Hold Looted Contact Frags"
+type = "checkbox"
+default = false
+description = "In Classic your men keep looted contact frags until you order the throw with a right click."
+submenu = "menu_off_soldiers"
+
+[[options]]
+id = "waves_ahead"
+label = "Classic Waves Stay Ahead"
+type = "checkbox"
+default = false
+description = "Classic waves appear ahead of your most forward soldier, not of the last one who was spotted."
+submenu = "menu_off_soldiers"
+
+[[options]]
+id = "gunners_spotted"
+label = "Gunners Fire at Spotted Enemies"
+type = "checkbox"
+default = false
+description = "Machine gunners of both sides fire at spotted enemies up to 1280 px, as all others do, also at night."
+submenu = "menu_off_soldiers"
+
+[[options]]
+id = "menu_off_skills"
+label = "Skills And Loot"
+type = "submenu"
+description = "Large changes, and things the game may well mean. All off; switch on what you like."
+submenu = "menu_off"
+
+[[options]]
 id = "keep_intel"
 label = "AI Soldiers Keep Intel"
 type = "checkbox"
 default = false
 description = "Germans and allied AI soldiers who pick up intel keep it. Off: it becomes an alarm kit, as in the game."
+submenu = "menu_off_skills"
+
+[[options]]
+id = "spot_every_mine"
+label = "Every Soldier Spots Mines"
+type = "checkbox"
+default = false
+description = "Mines are spotted by each man on his own, not one every 10 seconds for the whole squad."
+submenu = "menu_off_skills"
+
+[[options]]
+id = "shovel_used_up"
+label = "Defensive Positions Use The Shovel"
+type = "checkbox"
+default = false
+description = "Building a defensive position in Classic uses up the shovel. Off: one shovel builds any number."
+submenu = "menu_off_skills"
+
+[[options]]
+id = "menu_off_conditions"
+label = "Battle Conditions And Maps"
+type = "submenu"
+description = "Large changes, and things the game may well mean. All off; switch on what you like."
+submenu = "menu_off"
+
+[[options]]
+id = "hhour_tanks"
+label = "H-Hour Brings Its Tanks"
+type = "checkbox"
+default = false
+description = "H-Hour puts one German and one Allied vehicle on the map. Off: it brings none, as in the game."
+submenu = "menu_off_conditions"
+
+[[options]]
+id = "bunkers_off_start"
+label = "No Bunkers at the Start Line"
+type = "checkbox"
+default = false
+description = "New maps have no German bunker, pillbox or naval gun within 1280 px of the start line."
+submenu = "menu_off_conditions"
+
+[[options]]
+id = "omaha_trap_cover"
+label = "Equal Omaha Tank Traps"
+type = "checkbox"
+default = false
+description = "The one Omaha tank trap with 50% cover gives 40%, like all others. Off: it keeps its 50%."
+submenu = "menu_off_conditions"
+
+[[options]]
+id = "menu_off_ribbons"
+label = "Ribbons"
+type = "submenu"
+description = "Large changes, and things the game may well mean. All off; switch on what you like."
+submenu = "menu_off"
+
+[[options]]
+id = "keener_needs_win"
+label = "Keener Only for Won Missions"
+type = "checkbox"
+default = false
+description = "The Keener achievement (all four grades at A) is only given for a mission you won."
+submenu = "menu_off_ribbons"
+
+[[options]]
+id = "raider_medal_wins"
+label = "Raider Medal for Night Wins"
+type = "checkbox"
+default = false
+description = "The Raider Medal counts night missions a soldier won, not every start and retry of one."
+submenu = "menu_off_ribbons"
+
+[[options]]
+id = "menu_effects"
+label = "Ribbon Effects"
+type = "submenu"
+description = "Effects some ribbons promise but the game never gave them. Veteran starts off, as it is strong."
+
+[[options]]
+id = "combat_ribbon"
+label = "Combat Ribbon"
+type = "checkbox"
+default = true
+description = "Kill 100 enemies, +1 damage to all attacks."
+submenu = "menu_effects"
+
+[[options]]
+id = "veteran_ribbon"
+label = "Veteran Ribbon"
+type = "checkbox"
+default = false
+description = "Kill 1000 enemies, up to +10 damage to all attacks. Starts off, as it is strong."
+submenu = "menu_effects"
+
+[[options]]
+id = "kyoto_ribbon"
+label = "Kyoto Ribbon"
+type = "checkbox"
+default = true
+description = "Destroy 250 trees, destroyed trees have 1% to drop an item."
+submenu = "menu_effects"
+
+[[options]]
+id = "urb_anatomy_ribbon"
+label = "Urb Anatomy Ribbon"
+type = "checkbox"
+default = true
+description = "Gib 250 enemies, medics heal 5% faster."
+submenu = "menu_effects"
+
+[[options]]
+id = "victory_ribbon"
+label = "Victory Ribbon"
+type = "checkbox"
+default = true
+description = "Command abilities timer set to 2 min instead of 30. 5% to proc per campaigns finished."
+submenu = "menu_effects"
+
+[[options]]
+id = "ranger_grave_ribbon"
+label = "Ranger Grave Ribbon"
+type = "checkbox"
+default = true
+description = "Dig 250 shell scrapes in Classic. Future shell scrapes have 10% to not consume the shovel."
+submenu = "menu_effects"
+
+[[options]]
+id = "shellshock_ribbon"
+label = "ShellShock Ribbon"
+type = "checkbox"
+default = true
+description = "Receive 1000 shells. Enemy arty and mortars will drop one less round."
+submenu = "menu_effects"
+
+[[options]]
+id = "menu_minor"
+label = "Minor Changes"
+type = "submenu"
+description = "Small things that hardly touch play."
+
+[[options]]
+id = "broom_spares_leaflets"
+label = "Broom Leaves Leaflets"
+type = "checkbox"
+default = true
+description = "The clean-up button no longer sweeps away enemy propaganda leaflets."
+submenu = "menu_minor"
+
+[[options]]
+id = "portrait_camera_limit"
+label = "Portraits Keep to the Map"
+type = "checkbox"
+default = true
+description = "The second click on a portrait no longer moves the camera past the ends of the map."
+submenu = "menu_minor"
+
+[[options]]
+id = "planes_dark_at_night"
+label = "Planes Dark at Night"
+type = "checkbox"
+default = true
+description = "Planes are as dark as the ground in night battles, instead of in full daylight."
+submenu = "menu_minor"
+
+[[options]]
+id = "turret_sound"
+label = "Turrets Can Be Heard"
+type = "checkbox"
+default = true
+description = "Turrets make a sound while they turn, as they did before 1.0. Off: they are silent."
+submenu = "menu_minor"
+
+[[options]]
+id = "idle_turrets"
+label = "Idle Turrets Look Around"
+type = "checkbox"
+default = true
+description = "The turret of a vehicle without a target looks around now and then. Off: it stays where it was."
+submenu = "menu_minor"
+
+[[options]]
+id = "shells_from_carriers"
+label = "Only Shell Carriers Drop Shells"
+type = "checkbox"
+default = false
+description = "Wrecks of vehicles that carry no shells leave none behind. Off: jeeps and halftracks do too."
+submenu = "menu_minor"
+
+[[options]]
+id = "new_campaign_on_schedule"
+label = "New Campaign Is on Schedule"
+type = "checkbox"
+default = true
+description = "On D-Day the main menu does not count the day itself. Off: a new Campaign is 1 day behind."
+submenu = "menu_minor"
+
+[[options]]
+id = "intel_announced"
+label = "Intel Without Floating Texts"
+type = "checkbox"
+default = true
+description = "With floating texts off, what intel papers and interrogations found is announced instead of lost."
+submenu = "menu_minor"
+
+[[options]]
+id = "fade_every_roof"
+label = "All Roofs Under the Mouse Fade"
+type = "checkbox"
+default = true
+description = "Every roof under the pointer fades, as a camouflage net over a pillbox. Off: only the nearest does."
+submenu = "menu_minor"
+
+[[options]]
+id = "detected_by_once"
+label = "Detected By Shows Once"
+type = "checkbox"
+default = true
+description = "The text that a vehicle has detected a man shows once, then not for 30 s. Off: for each vehicle."
+submenu = "menu_minor"
+
+[[options]]
+id = "ranger_tab_classic"
+label = "Ranger Tab in Classic"
+type = "checkbox"
+default = false
+description = "In Classic, the panel of a soldier under the pointer shows a tab if he has had Ranger Training."
+submenu = "menu_minor"
