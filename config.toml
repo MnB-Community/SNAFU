@@ -1338,6 +1338,14 @@ description = "One blast takes a concrete bunker one stage further. Off: a singl
 submenu = "menu_on_conditions"
 
 [[options]]
+id = "bare_map_length"
+label = "Bare Maps Keep Their Length"
+type = "checkbox"
+default = true
+description = "A map without scenery keeps its length on a restart. Off: its end moves off the map and you win at once."
+submenu = "menu_on_conditions"
+
+[[options]]
 id = "zb60_off_the_ramp"
 label = "No Gun At The D-Day Ramp"
 type = "checkbox"

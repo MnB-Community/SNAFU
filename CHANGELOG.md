@@ -1,5 +1,10 @@
 # SNAFU changelog
 
+## 0.2.4
+
+- Classic: a retreat could end on the Campaign's Mission Successful page instead of Classic's result, and win your last mission again, with its xp and days
+- Campaign: starting again on a map without decorations no longer moves its end to before the start, which won the mission at once (switch)
+
 ## 0.2.3
 
 - only Garands ping and throw out their clip when they run empty, and guns a mod bases on them. Any gun that holds 8 rounds did, which a mod's pistols, rifles and shotguns can

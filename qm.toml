@@ -1,7 +1,7 @@
 #:schema https://gamiseus.github.io/schemas/qm.schema.json
 
 [manifest]
-version = "0.2.3"
+version = "0.2.4"
 
 [publish]
 repository = "MnB-Community/SNAFU"
@@ -9374,6 +9374,20 @@ local function fromLast(list, i) i = i - 1 if i > 0 then return i, list[i] end e
   for ii, place in (oneStage and fromLast or ipairs(player.buildings)), player.buildings, (oneStage and #player.buildings + 1 or 0) do'''
 times = 1
 
+# The end of the map is moved back to 500 px before the last decoration. Without any, the last one
+# counted as standing at 0, so the end went to -500 and the squad was past it.
+[[patches]]
+[patches.regex]
+id = "snafu:bare_map_length"
+group = "Maps"
+target = "includes/bcChecks.lua"
+pattern = '''(?P<at>if\(player\.endLine - lastDeco > 0\) then)'''
+root_capture = "at"
+position = "at"
+payload = '''
+if(player.endLine - lastDeco > 0 and (lastDeco > 0 or not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.bare_map_length))) then'''
+times = 1
+
 # The squad screen showed the jam chance, which is out of a thousand shots, as a percentage.
 [[patches]]
 [patches.regex]
@@ -9385,4 +9399,20 @@ root_capture = "at"
 position = "at"
 payload = '''
 tostring((w.jam or 0)/10)..'%''''
+times = 1
+
+# At the end of a Classic battle the game goes back to the Campaign's profile and then goes on with
+# the same frame. Once a second that looks for a squad past the finish line, and after a won mission
+# the Campaign's squad still stands there: the mission was won again, with its page, xp and days.
+[[patches]]
+[patches.regex]
+id = "snafu:classic_ends_once"
+group = "Interface"
+target = "includes/urb_engine.lua"
+pattern = '''print\("squad lost fade up do post mission"\)[ \t]*\r?\n[ \t]*(?P<at>postMissionAdmin\(\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+postMissionAdmin()
+              do return end'''
 times = 1

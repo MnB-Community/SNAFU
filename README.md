@@ -230,6 +230,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Old And New Maps Change The Spread | Old Maps spreads friendly artillery and air strikes 10% wider, New Maps 10% less. Off: neither does anything. |
 | D-Day Keeps Its XP | Secondary Duties and Butter Bar cost no xp on D-Day, where crate and lieutenant never come. Off: 0 xp. |
 | Bunkers Fall In Three Blasts | One blast takes a concrete bunker one stage further. Off: a single blast can bring all of it down. |
+| Bare Maps Keep Their Length | A map without scenery keeps its length on a restart. Off: its end moves off the map and you win at once. |
 | No Gun At The D-Day Ramp | On D-Day the ZB60 and tobruks keep away from the ramp. Off: one can stand right beside it. |
 | No Hidden Conditions In Classic | Classic ignores battle conditions it never shows. Off: two of them can still apply unseen. |
 | Air Superiority Also In Counters | Air Superiority stops the German strafes of a counterattack too. Off: they come all the same. |
