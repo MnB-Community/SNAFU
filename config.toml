@@ -406,6 +406,38 @@ description = "Bullets that hit a Goliath do not hold it up, as nobody sits in i
 submenu = "menu_on_vehicles"
 
 [[options]]
+id = "indirect_guns_minimum"
+label = "Artillery Spares Close Vehicles"
+type = "checkbox"
+default = true
+description = "Howitzers, Wespes and rocket launchers fire at vehicles only beyond 2000 px, as at men. Off: at any range."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "classic_repairs_parts"
+label = "Classic Repairs Broken Parts"
+type = "checkbox"
+default = true
+description = "In Classic, repairing a vehicle to full health mends its broken parts too. Off: they stay broken."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "open_vehicles_fire"
+label = "Fire Clears Open Vehicles"
+type = "checkbox"
+default = true
+description = "Fire also drives crews out of halftracks, 222, Flakpanzer, howitzers and Nebelwerfer. Off: they stay."
+submenu = "menu_on_vehicles"
+
+[[options]]
+id = "direct_hits_destroy"
+label = "Heavy Hits Destroy at Once"
+type = "checkbox"
+default = true
+description = "Half the direct hits by howitzer shells, AT mines and precision shells destroy a vehicle at once. Off: none."
+submenu = "menu_on_vehicles"
+
+[[options]]
 id = "menu_on_weapons"
 label = "Weapons"
 type = "submenu"
@@ -594,6 +626,38 @@ label = "Bursts Stay on Living Targets"
 type = "checkbox"
 default = true
 description = "Machine gun bursts jump only to enemies alive and in sight. Off: also to the dead and unseen."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "bazooka_rifle"
+label = "Bazooka Men Use Their Rifle"
+type = "checkbox"
+default = true
+description = "Classic: bazooka men fire their rifle while they wait for the next rocket. Off: they do nothing."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "flamethrower_first"
+label = "Flamethrower Before Reloading"
+type = "checkbox"
+default = true
+description = "A man with a flamethrower uses it on enemies close by before he reloads or unjams his rifle. Off: after."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "satchel_reaches_trench"
+label = "Satchels Reach Into Trenches"
+type = "checkbox"
+default = true
+description = "No trench or other cover saves a man from a satchel charge that goes off right beside him."
+submenu = "menu_on_weapons"
+
+[[options]]
+id = "scoped_garand_semi"
+label = "Scoped Garand Without a Bolt"
+type = "checkbox"
+default = true
+description = "Scoped Garands handed out from now on fire as fast as other Garands. Off: like a bolt action."
 submenu = "menu_on_weapons"
 
 [[options]]
@@ -852,6 +916,22 @@ description = "Classic waves appear ahead of your most forward soldier. Off: the
 submenu = "menu_on_soldiers"
 
 [[options]]
+id = "hold_contact_frags"
+label = "Hold Looted Contact Frags"
+type = "checkbox"
+default = true
+description = "In Classic your men keep looted contact frags until you order the throw with a right click."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "gunners_spotted"
+label = "Gunners Fire at Spotted Enemies"
+type = "checkbox"
+default = true
+description = "Machine gunners of both sides fire at spotted enemies up to 1280 px, as all others do, also at night."
+submenu = "menu_on_soldiers"
+
+[[options]]
 id = "menu_on_skills"
 label = "Skills And Loot"
 type = "submenu"
@@ -1107,6 +1187,30 @@ description = "Counter Intelligence drops a German support call on those who mad
 submenu = "menu_on_skills"
 
 [[options]]
+id = "keep_intel"
+label = "AI Soldiers Keep Intel"
+type = "checkbox"
+default = true
+description = "Germans and allied AI soldiers who pick up intel keep it. Off: it becomes an alarm kit, as in the game."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "spot_every_mine"
+label = "Every Soldier Spots Mines"
+type = "checkbox"
+default = true
+description = "Mines are spotted by each man on his own, not one every 10 seconds for the whole squad."
+submenu = "menu_on_skills"
+
+[[options]]
+id = "shovel_used_up"
+label = "Defensive Positions Use The Shovel"
+type = "checkbox"
+default = true
+description = "Building a defensive position in Classic uses up the shovel. Off: one shovel builds any number."
+submenu = "menu_on_skills"
+
+[[options]]
 id = "menu_on_conditions"
 label = "Battle Conditions And Maps"
 type = "submenu"
@@ -1199,6 +1303,38 @@ label = "Day Of Defeat Lowers Morale"
 type = "checkbox"
 default = true
 description = "Day of Defeat takes its 5 morale from the Germans. Off: they get the Allied bonus instead."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "hhour_tanks"
+label = "H-Hour Brings Its Tanks"
+type = "checkbox"
+default = true
+description = "H-Hour puts one German and one Allied vehicle on the map. Off: it brings none, as in the game."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "map_spread"
+label = "Old And New Maps Change The Spread"
+type = "checkbox"
+default = true
+description = "Old Maps spreads friendly artillery and air strikes 10% wider, New Maps 10% less. Off: neither does anything."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "d_day_keeps_xp"
+label = "D-Day Keeps Its XP"
+type = "checkbox"
+default = true
+description = "Secondary Duties and Butter Bar cost no xp on D-Day, where crate and lieutenant never come. Off: 0 xp."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "bunker_stages"
+label = "Bunkers Fall In Three Blasts"
+type = "checkbox"
+default = true
+description = "One blast takes a concrete bunker one stage further. Off: a single blast can bring all of it down."
 submenu = "menu_on_conditions"
 
 [[options]]
@@ -1343,6 +1479,22 @@ label = "Mazocore Men in Trees Join"
 type = "checkbox"
 default = true
 description = "A lone ally hiding in the trees joins once you reach him. Off: he stays in his tree for good."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "bunkers_off_start"
+label = "No Bunkers at the Start Line"
+type = "checkbox"
+default = true
+description = "New maps have no German bunker, pillbox or naval gun within 1280 px of the start line."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "omaha_trap_cover"
+label = "Equal Omaha Tank Traps"
+type = "checkbox"
+default = true
+description = "The one Omaha tank trap with 50% cover gives 40%, like all others. Off: it keeps its 50%."
 submenu = "menu_on_conditions"
 
 [[options]]
@@ -1508,22 +1660,14 @@ submenu = "menu_off_vehicles"
 id = "menu_off"
 label = "Unsure Or Intended"
 type = "submenu"
-description = "Large changes, and things the game may well mean. All off; switch on what you like."
+description = "Things the game may well mean. All off; switch on what you like."
 
 [[options]]
 id = "menu_off_vehicles"
 label = "Vehicles"
 type = "submenu"
-description = "Large changes, and things the game may well mean. All off; switch on what you like."
+description = "Things the game may well mean. All off; switch on what you like."
 submenu = "menu_off"
-
-[[options]]
-id = "indirect_guns_minimum"
-label = "Artillery Spares Close Vehicles"
-type = "checkbox"
-default = false
-description = "Howitzers, Wespes and rocket launchers fire at vehicles only beyond 2000 px, as they do at men."
-submenu = "menu_off_vehicles"
 
 [[options]]
 id = "goliath_at_once"
@@ -1542,158 +1686,10 @@ description = "An Allied vehicle too close to fire leaves the other one alone. O
 submenu = "menu_off_vehicles"
 
 [[options]]
-id = "classic_repairs_parts"
-label = "Classic Repairs Broken Parts"
-type = "checkbox"
-default = false
-description = "In Classic, repairing a vehicle to full health mends its broken parts too. Off: they stay broken."
-submenu = "menu_off_vehicles"
-
-[[options]]
-id = "open_vehicles_fire"
-label = "Fire Clears Open Vehicles"
-type = "checkbox"
-default = false
-description = "Fire also drives crews out of halftracks, 222, Flakpanzer, howitzers and Nebelwerfer. Off: they stay."
-submenu = "menu_off_vehicles"
-
-[[options]]
-id = "direct_hits_destroy"
-label = "Heavy Hits Destroy at Once"
-type = "checkbox"
-default = false
-description = "A direct hit by a howitzer shell, AT mine or precision shell destroys a vehicle at once half the time."
-submenu = "menu_off_vehicles"
-
-[[options]]
-id = "menu_off_weapons"
-label = "Weapons"
-type = "submenu"
-description = "Large changes, and things the game may well mean. All off; switch on what you like."
-submenu = "menu_off"
-
-[[options]]
-id = "bazooka_rifle"
-label = "Bazooka Men Use Their Rifle"
-type = "checkbox"
-default = false
-description = "Classic: bazooka men fire their rifle while they wait for the next rocket."
-submenu = "menu_off_weapons"
-
-[[options]]
-id = "flamethrower_first"
-label = "Flamethrower Before Reloading"
-type = "checkbox"
-default = false
-description = "A man with a flamethrower uses it on enemies close by before he reloads or unjams his rifle."
-submenu = "menu_off_weapons"
-
-[[options]]
-id = "satchel_reaches_trench"
-label = "Satchels Reach Into Trenches"
-type = "checkbox"
-default = false
-description = "No trench or other cover saves a man from a satchel charge that goes off right beside him."
-submenu = "menu_off_weapons"
-
-[[options]]
-id = "scoped_garand_semi"
-label = "Scoped Garand Without a Bolt"
-type = "checkbox"
-default = false
-description = "Scoped Garands handed out from now on fire as fast as other Garands. Off: like a bolt action."
-submenu = "menu_off_weapons"
-
-[[options]]
-id = "menu_off_soldiers"
-label = "Soldiers"
-type = "submenu"
-description = "Large changes, and things the game may well mean. All off; switch on what you like."
-submenu = "menu_off"
-
-[[options]]
-id = "hold_contact_frags"
-label = "Hold Looted Contact Frags"
-type = "checkbox"
-default = false
-description = "In Classic your men keep looted contact frags until you order the throw with a right click."
-submenu = "menu_off_soldiers"
-
-[[options]]
-id = "gunners_spotted"
-label = "Gunners Fire at Spotted Enemies"
-type = "checkbox"
-default = false
-description = "Machine gunners of both sides fire at spotted enemies up to 1280 px, as all others do, also at night."
-submenu = "menu_off_soldiers"
-
-[[options]]
-id = "menu_off_skills"
-label = "Skills And Loot"
-type = "submenu"
-description = "Large changes, and things the game may well mean. All off; switch on what you like."
-submenu = "menu_off"
-
-[[options]]
-id = "keep_intel"
-label = "AI Soldiers Keep Intel"
-type = "checkbox"
-default = false
-description = "Germans and allied AI soldiers who pick up intel keep it. Off: it becomes an alarm kit, as in the game."
-submenu = "menu_off_skills"
-
-[[options]]
-id = "spot_every_mine"
-label = "Every Soldier Spots Mines"
-type = "checkbox"
-default = false
-description = "Mines are spotted by each man on his own, not one every 10 seconds for the whole squad."
-submenu = "menu_off_skills"
-
-[[options]]
-id = "shovel_used_up"
-label = "Defensive Positions Use The Shovel"
-type = "checkbox"
-default = false
-description = "Building a defensive position in Classic uses up the shovel. Off: one shovel builds any number."
-submenu = "menu_off_skills"
-
-[[options]]
-id = "menu_off_conditions"
-label = "Battle Conditions And Maps"
-type = "submenu"
-description = "Large changes, and things the game may well mean. All off; switch on what you like."
-submenu = "menu_off"
-
-[[options]]
-id = "hhour_tanks"
-label = "H-Hour Brings Its Tanks"
-type = "checkbox"
-default = false
-description = "H-Hour puts one German and one Allied vehicle on the map. Off: it brings none, as in the game."
-submenu = "menu_off_conditions"
-
-[[options]]
-id = "bunkers_off_start"
-label = "No Bunkers at the Start Line"
-type = "checkbox"
-default = false
-description = "New maps have no German bunker, pillbox or naval gun within 1280 px of the start line."
-submenu = "menu_off_conditions"
-
-[[options]]
-id = "omaha_trap_cover"
-label = "Equal Omaha Tank Traps"
-type = "checkbox"
-default = false
-description = "The one Omaha tank trap with 50% cover gives 40%, like all others. Off: it keeps its 50%."
-submenu = "menu_off_conditions"
-
-[[options]]
 id = "menu_off_ribbons"
 label = "Ribbons"
 type = "submenu"
-description = "Large changes, and things the game may well mean. All off; switch on what you like."
+description = "Things the game may well mean. All off; switch on what you like."
 submenu = "menu_off"
 
 [[options]]
@@ -1716,7 +1712,7 @@ submenu = "menu_off_ribbons"
 id = "menu_effects"
 label = "Ribbon Effects"
 type = "submenu"
-description = "Effects some ribbons promise but the game never gave them. Veteran starts off, as it is strong."
+description = "Effects some ribbons promise but the game never gave them."
 
 [[options]]
 id = "combat_ribbon"
@@ -1730,8 +1726,8 @@ submenu = "menu_effects"
 id = "veteran_ribbon"
 label = "Veteran Ribbon"
 type = "checkbox"
-default = false
-description = "Kill 1000 enemies, up to +10 damage to all attacks. Starts off, as it is strong."
+default = true
+description = "Kill 1000 enemies, up to +10 damage to all attacks."
 submenu = "menu_effects"
 
 [[options]]
@@ -1824,8 +1820,16 @@ submenu = "menu_minor"
 id = "shells_from_carriers"
 label = "Only Shell Carriers Drop Shells"
 type = "checkbox"
+default = true
+description = "Halftracks without the 105 and the FFI car leave no tank shells. Off: their wrecks do."
+submenu = "menu_minor"
+
+[[options]]
+id = "small_rounds_from_carriers"
+label = "No Small Rounds From Wrecks"
+type = "checkbox"
 default = false
-description = "Wrecks of vehicles that carry no shells leave none behind. Off: jeeps and halftracks do too."
+description = "Wrecks of the jeep, M20, ambulance and ZB60 leave no small rounds. They may stand for the load."
 submenu = "menu_minor"
 
 [[options]]
@@ -1864,6 +1868,6 @@ submenu = "menu_minor"
 id = "ranger_tab_classic"
 label = "Ranger Tab in Classic"
 type = "checkbox"
-default = false
+default = true
 description = "In Classic, the panel of a soldier under the pointer shows a tab if he has had Ranger Training."
 submenu = "menu_minor"

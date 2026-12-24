@@ -1,16 +1,16 @@
 #:schema https://gamiseus.github.io/schemas/qm.schema.json
 
 [manifest]
-version = "0.2.2"
+version = "0.2.3"
 
 [publish]
 repository = "MnB-Community/SNAFU"
 asset = "SNAFU.zip"
 summary = "Unofficial community fixes for bugs in Mud and Blood itself. Fixes that change the balance can each be switched off."
 
-# A soldier the player does not control who picks up actionable intel gets an alarm kit. That may be
-# intended, so this is an option (config.toml), off by default. On, he carries the intel and drops it
-# when he dies.
+# A soldier the player does not control who picks up actionable intel gets an alarm kit. The lines
+# are a copy of the alarm kit's ("just something funky in the code", urb). On, he carries the intel
+# and drops it when he dies.
 [[patches]]
 [patches.regex]
 id = "snafu:ai_keeps_intel"
@@ -2321,7 +2321,8 @@ ticle.rotationz = ticle.rotationz + math.rad(ticle.bounceAngle*dt*60)'''
 times = 1
 
 # The timer that keeps the voice line from repeating also holds back the spotting, so the squad
-# finds one mine every 10 seconds. An option, since minefields become easier.
+# finds one mine every 10 seconds. It was added against spam of the voice; the same function for
+# crates holds back only the sound.
 [[patches]]
 [patches.regex]
 id = "snafu:every_mine_spotted"
@@ -2366,7 +2367,8 @@ payload = '''
 times = 1
 
 # In Classic soldiers throw a looted contact frag on their own, while its text says that a right
-# click throws it. An option, since the game has a branch of its own for this.
+# click throws it. Other looted grenades wait for the click; these share the line of the frags
+# bought in Classic.
 [[patches]]
 [patches.regex]
 id = "snafu:hold_contact_frags"
@@ -2885,6 +2887,31 @@ payload = '''
                 weaponCreator(player.deployedTroops[(QM and QM.settings and QM.settings.snafu and QM.settings.snafu.ss_get_their_guns) and i or #player.deployedTroops].weapon, "g43")'''
 times = 1
 
+# The game takes every gun that holds 8 rounds for a Garand: when it runs empty, it pings and throws out
+# an en bloc clip. Only the Garands do now, and the guns a mod bases on one. Here for shots at men...
+[[patches]]
+[patches.regex]
+id = "snafu:garand_ping"
+group = "Weapons"
+target = "includes/urb_engine.lua"
+pattern = '''weapon\.maxAmmo == 8 and player\.deployedTroops\[idz\]\.weapon\.ammo == 0(?P<add>)\) then'''
+root_capture = "add"
+position = "at"
+payload = ''' and ({ m1 = 1, matchGarand = 1, scopedGarand = 1 })[QMFactions and (QMFactions.weapon(player.deployedTroops[idz].weapon.tag) or {}).based_on or player.deployedTroops[idz].weapon.tag]'''
+times = 1
+
+# ...and here for shots at vehicles.
+[[patches]]
+[patches.regex]
+id = "snafu:garand_ping_at_vehicles"
+group = "Weapons"
+target = "includes/ai.lua"
+pattern = '''weapon\.maxAmmo == 8 and player\.deployedTroops\[idz\]\.weapon\.ammo == 0(?P<add>)\) then'''
+root_capture = "add"
+position = "at"
+payload = ''' and ({ m1 = 1, matchGarand = 1, scopedGarand = 1 })[QMFactions and (QMFactions.weapon(player.deployedTroops[idz].weapon.tag) or {}).based_on or player.deployedTroops[idz].weapon.tag]'''
+times = 1
+
 # The extra sound of these rounds had no volume, unlike the gun itself and the other kinds of
 # ammunition.
 [[patches]]
@@ -3269,7 +3296,7 @@ distanceCheck2(dude, player.deployedVehicles[i]) < ((QM and QM.settings and QM.s
 times = 1
 
 # All bazookas share a pause of ten seconds between rockets. With an enemy vehicle about, a bazooka
-# man waits it out without firing his rifle. That may be meant, so this is an option.
+# man waits it out without firing his rifle. Players saw bazooka men do nothing for whole waves.
 [[patches]]
 [patches.regex]
 id = "snafu:bazooka_rifle"
@@ -3309,7 +3336,7 @@ dude.bazooka > 0 and dude.zookTimer <= 0 and not ((QM and QM.settings and QM.set
 times = 1
 
 # The scoped Garand works its bolt after every shot, though it is the standard Garand with a scope
-# and the scoped G43 is semi-automatic. It may be meant that way, so this is an option.
+# and the scoped G43 is semi-automatic. Its text calls it a standard M1 Garand.
 [[patches]]
 [patches.regex]
 id = "snafu:scoped_garand_semi"
@@ -3351,8 +3378,8 @@ player.deployedTroops[idz].weapon.action == "bolt" or player.deployedTroops[idz]
 times = 1
 
 # Reloading comes before everything else, so a man with an empty or jammed rifle sees to it while
-# the enemy stands in front of his flamethrower. He needs the rifle against vehicles, so this is an
-# option.
+# the enemy stands in front of his flamethrower. Only with an enemy in reach of the flames, as he
+# needs the rifle against vehicles.
 [[patches]]
 [patches.regex]
 id = "snafu:flamethrower_first"
@@ -3387,7 +3414,8 @@ end'''
 times = 1
 
 # These guns only fire at men farther than 2000 pixels away. The same checks are there for vehicles
-# but are never reached. The distance may not be meant for vehicles, so it is an option.
+# but are never reached. The first part of the test lets every gun but the halftrack through, and
+# Wespes shelled themselves.
 [[patches]]
 [patches.regex]
 id = "snafu:indirect_guns_minimum"
@@ -3963,17 +3991,19 @@ return fortID ~= -99'''
 times = 1
 
 # He keeps his German uniform, for which there are no pictures of reading or firing such a weapon.
-# He is now shown standing.
+# He is now shown standing. So is a grunt with a flare gun. The line before picks the picture, and other
+# mods rewrite it, so this goes after it.
 [[patches]]
 [patches.regex]
 id = "snafu:missing_soldier_picture"
 group = "Soldiers"
 target = "includes/drawFiles.lua"
-pattern = '''(?P<at>frame = frame or _G\[soldier\.tag\.\."_"\.\.soldier\.state\])'''
+pattern = '''(?P<at>local w, h = frame:getDimensions\(\))'''
 root_capture = "at"
 position = "at"
 payload = '''
-frame = frame or _G[soldier.tag.."_"..soldier.state] or _G[soldier.tag.."_idle"]'''
+frame = frame or _G[soldier.tag.."_idle"]
+      local w, h = frame:getDimensions()'''
 times = 1
 
 # This gun is the only one without a number of wheels and tracks in its data.
@@ -5309,8 +5339,8 @@ payload = '''
             if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.refused_stuart) or noOtherJeep()) then'''
 times = 1
 
-# Digging a scrape uses up the shovel, building a position only asks for one. The card does not say
-# that it is used up, so it is an option.
+# Digging a scrape uses up the shovel, building a position only asks for one. urb said he would fix
+# the shovel for defensive positions; his fix did not work.
 [[patches]]
 [patches.regex]
 id = "snafu:shovel_used_up"
@@ -5704,7 +5734,7 @@ payload = '''
 times = 1
 
 # Ambushes keep this distance, bunkers may stand anywhere, also with their machine gun among the
-# squad. An option, since the game sets no limit for them.
+# squad. urb tries to prevent losing men at the start line without a chance.
 [[patches]]
 [patches.regex]
 id = "snafu:bunkers_start_line"
@@ -5921,7 +5951,8 @@ soldier.targetx = ((QM and QM.settings and QM.settings.snafu and QM.settings.sna
 times = 1
 
 # Everybody else may fire at a spotted enemy within 1280 pixels, gunners only within their own
-# sight, which is halved at night. An option, since it makes gunners stronger, German ones too.
+# sight, which is halved at night. urb said it would be fixed. For both sides, as the rule for the
+# others is.
 [[patches]]
 [patches.regex]
 id = "snafu:gunners_spotted"
@@ -7104,8 +7135,8 @@ local shade = 255
     love.graphics.setColor( love.math.colorFromBytes(shade, shade, shade, player.planes[i].alpha))'''
 times = 1
 
-# One trap on the beach comes from a copy of the code for the others and gives more cover. It may
-# be meant as a help for the assault, so it is an option.
+# One trap on the beach comes from a copy of the code for the others and gives more cover. The
+# game's notes say that tank traps went from 50 to 40; this copy was missed.
 [[patches]]
 [patches.regex]
 id = "snafu:omaha_trap_cover"
@@ -7318,7 +7349,7 @@ turretTargetAngle = math.rad(randNbr(360))'''
 times = 1
 
 # Since 1.0 the toolbox in Classic gives back health only, where a full repair used to replace the
-# vehicle. It may be meant that way, so it is an option.
+# vehicle. That was given up because it reset ammunition and crew, not to leave parts broken.
 [[patches]]
 [patches.regex]
 id = "snafu:classic_repairs_parts"
@@ -7455,8 +7486,8 @@ vehicleVsVehicle(player.deployedVehicles[i], tgt)
 if(chargeKept) then player.deployedVehicles[i].tag = "pak36b" end'''
 times = 1
 
-# Crews of most open vehicles leave the flames, these are missing from the lists. It may be meant
-# that way, so it is an option.
+# Crews of most open vehicles leave the flames, these are missing from the lists. Gas empties most
+# of them, and urb agreed that the lists want polish.
 [[patches]]
 [patches.regex]
 id = "snafu:open_vehicles_fire"
@@ -7484,8 +7515,8 @@ veh.tag == "priest" or veh.tag == "m5" or ((QM and QM.settings and QM.settings.s
 times = 1
 
 # The halftrack and the FFI car always left tank shells, the jeep, M20, ambulance and ZB60 small
-# ones. It may stand for their load, so it is an option. The halftrack with the 105 still leaves
-# some.
+# ones. Vehicles with a load roll for it, so the large ones are a copy of a tank's wreck. The small
+# ones may be meant and have a switch of their own. The halftrack with the 105 still leaves some.
 [[patches]]
 [patches.regex]
 id = "snafu:shells_from_carriers"
@@ -7521,7 +7552,7 @@ pattern = '''function jeepExplo\(veh, explo\)(?s:.*?)(?P<at>createSmallOrdinance
 root_capture = "at"
 position = "at"
 payload = '''
-if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.shells_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
+if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.small_rounds_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
 times = 1
 
 # The same for the M20.
@@ -7534,7 +7565,7 @@ pattern = '''function m20Explo\(veh, explo\)(?s:.*?)(?P<at>createSmallOrdinance\
 root_capture = "at"
 position = "at"
 payload = '''
-if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.shells_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
+if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.small_rounds_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
 times = 1
 
 # The same for the ambulance.
@@ -7547,7 +7578,7 @@ pattern = '''function ambulanceExplo\(veh, explo\)(?s:.*?)(?P<at>createSmallOrdi
 root_capture = "at"
 position = "at"
 payload = '''
-if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.shells_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
+if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.small_rounds_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
 times = 1
 
 # The same for the ZB60, a machine gun.
@@ -7560,7 +7591,7 @@ pattern = '''function zb60Explo\(veh, explo\)(?s:.*?)(?P<at>createSmallOrdinance
 root_capture = "at"
 position = "at"
 payload = '''
-if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.shells_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
+if(not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.small_rounds_from_carriers)) then createSmallOrdinance(explo.x, explo.y) end'''
 times = 1
 
 # The hit takes away its gun and shells, but the rockets are counted on their own and nothing asks
@@ -9224,4 +9255,134 @@ root_capture = "at"
 position = "at"
 payload = '''
 if(#player.deployedVehicles > before) then player.deployedVehicles[#player.deployedVehicles].operationalTimer = 999 end'''
+times = 1
+
+# Old Maps and New Maps set a number for the spread of friendly artillery and air strikes that nothing
+# reads. Every called strike that is aimed at a place reads it now: this one gives the factor.
+[[patches]]
+[patches.regex]
+id = "snafu:map_spread"
+group = "Battle conditions"
+target = "includes/urb_engine.lua"
+pattern = '''(?P<at>function alliedArtyPrefire\(artyx, artyy\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+function snafuSpread()
+  return (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.map_spread) and 1 - (player.bcModAlliesGrouping or 0)/100 or 1
+end
+
+function alliedArtyPrefire(artyx, artyy)'''
+times = 1
+
+# The same: artillery.
+[[patches]]
+[patches.regex]
+id = "snafu:map_spread_artillery"
+group = "Battle conditions"
+target = "includes/urb_engine.lua"
+pattern = '''function alliedArtyPrefire\(artyx, artyy\)(?s:.*?)(?P<at>blastx = blastx \+ randNbr\(500\) - 250[ \t]*\r?\n[ \t]*blasty = blasty \+ randNbr\(500\) - 250)'''
+root_capture = "at"
+position = "at"
+payload = '''
+blastx = blastx + (randNbr(500) - 250) * snafuSpread()
+    blasty = blasty + (randNbr(500) - 250) * snafuSpread()'''
+times = 1
+
+# The same: heavy mortars.
+[[patches]]
+[patches.regex]
+id = "snafu:map_spread_mortars"
+group = "Battle conditions"
+target = "includes/urb_engine.lua"
+pattern = '''function heavyMortars\(artyx, artyy, shot\)(?s:.*?)(?P<at>blastx = blastx \+ randNbr\(500\) - 250[ \t]*\r?\n[ \t]*blasty = blasty \+ randNbr\(500\) - 250)'''
+root_capture = "at"
+position = "at"
+payload = '''
+blastx = blastx + (randNbr(500) - 250) * snafuSpread()
+    blasty = blasty + (randNbr(500) - 250) * snafuSpread()'''
+times = 1
+
+# The same: a P-38's rockets, to the sides of its path.
+[[patches]]
+[patches.regex]
+id = "snafu:map_spread_p38"
+group = "Battle conditions"
+target = "includes/urb_engine.lua"
+pattern = '''function p38Strike\(artyx, artyy, shot\)(?s:.*?)(?P<at>blasty = blasty \+ randNbr\(200\) - 100)'''
+root_capture = "at"
+position = "at"
+payload = '''
+blasty = blasty + (randNbr(200) - 100) * snafuSpread()'''
+times = 1
+
+# The same: a P-47's strafing.
+[[patches]]
+[patches.regex]
+id = "snafu:map_spread_p47"
+group = "Battle conditions"
+target = "includes/urb_engine.lua"
+pattern = '''function p47Strafing\(x, y, pwr\)(?s:.*?)(?P<at>arg2 = x \+ \(randNbr\(500\)-250\)[ \t]*\r?\n[ \t]*player\.delayedAction\[#player\.delayedAction\]\.arg3 = y \+ \(randNbr\(500\)-250\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+arg2 = x + (randNbr(500)-250) * snafuSpread()
+    player.delayedAction[#player.delayedAction].arg3 = y + (randNbr(500)-250) * snafuSpread()'''
+times = 1
+
+# The same: a bomb.
+[[patches]]
+[patches.regex]
+id = "snafu:map_spread_bomb"
+group = "Battle conditions"
+target = "includes/urb_engine.lua"
+pattern = '''function alliedBomb\(foo\)(?s:.*?)(?P<at>arg2 = tempx \+ \(100 - randNbr\(200\)\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+arg2 = tempx + (100 - randNbr(200)) * snafuSpread()'''
+times = 1
+
+# On D-Day the crate of Secondary Duties and the lieutenant of Butter Bar never come, but without
+# them the battle gave no experience.
+[[patches]]
+[patches.regex]
+id = "snafu:d_day_keeps_xp"
+group = "Battle conditions"
+target = "includes/urb_engine.lua"
+pattern = '''if\((?:supplyCarried|escorted) == 1\) then(?s:.{0,160}?)player\.ui_xpTotal = player\.ui_xpTotal \* 2[ \t]*\r?\n[ \t]*(?P<at>else)[ \t]*\r?\n[ \t]*player\.ui_xpTotal = 0'''
+root_capture = "at"
+position = "at"
+payload = '''
+elseif(player.gainz > 1 or not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.d_day_keeps_xp)) then'''
+times = 2
+
+# A concrete bunker is meant to fall in three blasts. Its next stage is put at the end of the list
+# the blast is still walking through, so one blast could bring all of it down. Walked from the
+# end, a blast meets each building once, and none is passed over when one before it is removed.
+[[patches]]
+[patches.regex]
+id = "snafu:bunker_stages"
+group = "Maps"
+target = "includes/particlesSystem.lua"
+pattern = '''(?P<at>for ii, place in ipairs\(player\.buildings\) do)'''
+root_capture = "at"
+position = "at"
+payload = '''
+local function fromLast(list, i) i = i - 1 if i > 0 then return i, list[i] end end
+  local oneStage = (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.bunker_stages)
+  for ii, place in (oneStage and fromLast or ipairs(player.buildings)), player.buildings, (oneStage and #player.buildings + 1 or 0) do'''
+times = 1
+
+# The squad screen showed the jam chance, which is out of a thousand shots, as a percentage.
+[[patches]]
+[patches.regex]
+id = "snafu:jam_chance_shown"
+group = "Interface"
+target = "includes/squadMenu.lua"
+pattern = '''(?P<at>tostring\(w\.jam or 0\)\.\.'%')'''
+root_capture = "at"
+position = "at"
+payload = '''
+tostring((w.jam or 0)/10)..'%''''
 times = 1

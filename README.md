@@ -37,8 +37,8 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Menu | What is in it | Starts |
 |---|---|---|
 | Balance Fixes | Clear faults whose fix changes how the game plays | on |
-| Unsure Or Intended | Large changes, and things the game may well mean | off |
-| Ribbon Effects | Effects that seven ribbons promise and the game never gave them | on, but for Veteran |
+| Unsure Or Intended | Things the game may well mean | off |
+| Ribbon Effects | Effects that seven ribbons promise and the game never gave them | on |
 | Minor Changes | Small things that hardly touch play | most on |
 
 ## Balance Fixes (on)
@@ -97,6 +97,10 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Broken Launchers Stop Firing | A Nebelwerfer or Land Mattress with its main gun inoperable is silent. Off: it fires on. |
 | Bullets Do Not Button Goliaths | Bullets that hit a Goliath do not hold it up, as nobody sits in it. Off: they stop it for 5 seconds. |
 | Guns Follow Moving Vehicles | Main guns of both sides stay aimed at a vehicle that drives. Off: they rarely fire at one that crosses. |
+| Artillery Spares Close Vehicles | Howitzers, Wespes and rocket launchers fire at vehicles only beyond 2000 px, as at men. Off: at any range. |
+| Classic Repairs Broken Parts | In Classic, repairing a vehicle to full health mends its broken parts too. Off: they stay broken. |
+| Fire Clears Open Vehicles | Fire also drives crews out of halftracks, 222, Flakpanzer, howitzers and Nebelwerfer. Off: they stay. |
+| Heavy Hits Destroy at Once | Half the direct hits by howitzer shells, AT mines and precision shells destroy a vehicle at once. Off: none. |
 
 ### Weapons
 
@@ -125,6 +129,10 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Panzerfausts Need to See Supplies | Germans fire Panzerfausts at supply depots and HQ tents only when they can see them. |
 | No Mortar Fire Under Cover | German mortars under tents, trees and nets do not fire at vehicles. Off: they do. |
 | Bursts Stay on Living Targets | Machine gun bursts jump only to enemies alive and in sight. Off: also to the dead and unseen. |
+| Bazooka Men Use Their Rifle | Classic: bazooka men fire their rifle while they wait for the next rocket. Off: they do nothing. |
+| Flamethrower Before Reloading | A man with a flamethrower uses it on enemies close by before he reloads or unjams his rifle. Off: after. |
+| Satchels Reach Into Trenches | No trench or other cover saves a man from a satchel charge that goes off right beside him. |
+| Scoped Garand Without a Bolt | Scoped Garands handed out from now on fire as fast as other Garands. Off: like a bolt action. |
 
 ### Soldiers
 
@@ -161,6 +169,8 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Downed Men Burn Lying Down | A downed man who catches fire stays down, instead of getting up and running about in flames. |
 | Bacon Strips Work | Mud that puts out a fire gives the medal too, and its 50% to put himself out works, once per fire. |
 | Classic Waves Stay Ahead | Classic waves appear ahead of your most forward soldier. Off: they can appear between him and your rear. |
+| Hold Looted Contact Frags | In Classic your men keep looted contact frags until you order the throw with a right click. |
+| Gunners Fire at Spotted Enemies | Machine gunners of both sides fire at spotted enemies up to 1280 px, as all others do, also at night. |
 
 ### Skills And Loot
 
@@ -197,6 +207,9 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Alarm Kits From the Depot | "An alarm kit" from a depot is one, not a Blendkorper. Needs Germans Use the Whole Depot. |
 | New Orders Cancel a Pickup | A man sent to grab an item and then sent elsewhere does not grab what lies at the new place. |
 | Counter Intel Hits the Callers | Counter Intelligence drops a German support call on those who made it. Off: about 1200 px further on. |
+| AI Soldiers Keep Intel | Germans and allied AI soldiers who pick up intel keep it. Off: it becomes an alarm kit, as in the game. |
+| Every Soldier Spots Mines | Mines are spotted by each man on his own, not one every 10 seconds for the whole squad. |
+| Defensive Positions Use The Shovel | Building a defensive position in Classic uses up the shovel. Off: one shovel builds any number. |
 
 ### Battle Conditions And Maps
 
@@ -213,6 +226,10 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Workshops Cover Their Floor | On new maps a workshop gives cover up to its walls. Off: a strip along two walls gives none. |
 | Pinch Maneuver Removes Ten | Pinch Maneuver removes 10 fortifications. Off: it strips the map of sandbags and trenches, as in the game. |
 | Day Of Defeat Lowers Morale | Day of Defeat takes its 5 morale from the Germans. Off: they get the Allied bonus instead. |
+| H-Hour Brings Its Tanks | H-Hour puts one German and one Allied vehicle on the map. Off: it brings none, as in the game. |
+| Old And New Maps Change The Spread | Old Maps spreads friendly artillery and air strikes 10% wider, New Maps 10% less. Off: neither does anything. |
+| D-Day Keeps Its XP | Secondary Duties and Butter Bar cost no xp on D-Day, where crate and lieutenant never come. Off: 0 xp. |
+| Bunkers Fall In Three Blasts | One blast takes a concrete bunker one stage further. Off: a single blast can bring all of it down. |
 | No Gun At The D-Day Ramp | On D-Day the ZB60 and tobruks keep away from the ramp. Off: one can stand right beside it. |
 | No Hidden Conditions In Classic | Classic ignores battle conditions it never shows. Off: two of them can still apply unseen. |
 | Air Superiority Also In Counters | Air Superiority stops the German strafes of a counterattack too. Off: they come all the same. |
@@ -231,6 +248,8 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | No Trenches in Water | Your engineers cannot dig a trench in a river or pond. Off: they can, as in the game. |
 | Mazocore Friends Arrive With You | Allies of a battle condition join when you enter its sector. Off: they wait ahead among the Germans. |
 | Mazocore Men in Trees Join | A lone ally hiding in the trees joins once you reach him. Off: he stays in his tree for good. |
+| No Bunkers at the Start Line | New maps have no German bunker, pillbox or naval gun within 1280 px of the start line. |
+| Equal Omaha Tank Traps | The one Omaha tank trap with 50% cover gives 40%, like all others. Off: it keeps its 50%. |
 
 ### Ribbons
 
@@ -261,44 +280,8 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 
 | Option | What it does |
 |---|---|
-| Artillery Spares Close Vehicles | Howitzers, Wespes and rocket launchers fire at vehicles only beyond 2000 px, as they do at men. |
 | Goliaths Go Off at Once | A Goliath with an enemy in its blast goes off at once. Off: it waits for a chance, and may drive on. |
 | Blocked Tanks Push Nobody | An Allied vehicle too close to fire leaves the other one alone. Off: each try shifts the other's course. |
-| Classic Repairs Broken Parts | In Classic, repairing a vehicle to full health mends its broken parts too. Off: they stay broken. |
-| Fire Clears Open Vehicles | Fire also drives crews out of halftracks, 222, Flakpanzer, howitzers and Nebelwerfer. Off: they stay. |
-| Heavy Hits Destroy at Once | A direct hit by a howitzer shell, AT mine or precision shell destroys a vehicle at once half the time. |
-
-### Weapons
-
-| Option | What it does |
-|---|---|
-| Bazooka Men Use Their Rifle | Classic: bazooka men fire their rifle while they wait for the next rocket. |
-| Flamethrower Before Reloading | A man with a flamethrower uses it on enemies close by before he reloads or unjams his rifle. |
-| Satchels Reach Into Trenches | No trench or other cover saves a man from a satchel charge that goes off right beside him. |
-| Scoped Garand Without a Bolt | Scoped Garands handed out from now on fire as fast as other Garands. Off: like a bolt action. |
-
-### Soldiers
-
-| Option | What it does |
-|---|---|
-| Hold Looted Contact Frags | In Classic your men keep looted contact frags until you order the throw with a right click. |
-| Gunners Fire at Spotted Enemies | Machine gunners of both sides fire at spotted enemies up to 1280 px, as all others do, also at night. |
-
-### Skills And Loot
-
-| Option | What it does |
-|---|---|
-| AI Soldiers Keep Intel | Germans and allied AI soldiers who pick up intel keep it. Off: it becomes an alarm kit, as in the game. |
-| Every Soldier Spots Mines | Mines are spotted by each man on his own, not one every 10 seconds for the whole squad. |
-| Defensive Positions Use The Shovel | Building a defensive position in Classic uses up the shovel. Off: one shovel builds any number. |
-
-### Battle Conditions And Maps
-
-| Option | What it does |
-|---|---|
-| H-Hour Brings Its Tanks | H-Hour puts one German and one Allied vehicle on the map. Off: it brings none, as in the game. |
-| No Bunkers at the Start Line | New maps have no German bunker, pillbox or naval gun within 1280 px of the start line. |
-| Equal Omaha Tank Traps | The one Omaha tank trap with 50% cover gives 40%, like all others. Off: it keeps its 50%. |
 
 ### Ribbons
 
@@ -312,7 +295,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Option | What it does | Starts |
 |---|---|---|
 | Combat Ribbon | Kill 100 enemies, +1 damage to all attacks. | on |
-| Veteran Ribbon | Kill 1000 enemies, up to +10 damage to all attacks. Starts off, as it is strong. | off |
+| Veteran Ribbon | Kill 1000 enemies, up to +10 damage to all attacks. | on |
 | Kyoto Ribbon | Destroy 250 trees, destroyed trees have 1% to drop an item. | on |
 | Urb Anatomy Ribbon | Gib 250 enemies, medics heal 5% faster. | on |
 | Victory Ribbon | Command abilities timer set to 2 min instead of 30. 5% to proc per campaigns finished. | on |
@@ -328,9 +311,10 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Planes Dark at Night | Planes are as dark as the ground in night battles, instead of in full daylight. | on |
 | Turrets Can Be Heard | Turrets make a sound while they turn, as they did before 1.0. Off: they are silent. | on |
 | Idle Turrets Look Around | The turret of a vehicle without a target looks around now and then. Off: it stays where it was. | on |
-| Only Shell Carriers Drop Shells | Wrecks of vehicles that carry no shells leave none behind. Off: jeeps and halftracks do too. | off |
+| Only Shell Carriers Drop Shells | Halftracks without the 105 and the FFI car leave no tank shells. Off: their wrecks do. | on |
+| No Small Rounds From Wrecks | Wrecks of the jeep, M20, ambulance and ZB60 leave no small rounds. They may stand for the load. | off |
 | New Campaign Is on Schedule | On D-Day the main menu does not count the day itself. Off: a new Campaign is 1 day behind. | on |
 | Intel Without Floating Texts | With floating texts off, what intel papers and interrogations found is announced instead of lost. | on |
 | All Roofs Under the Mouse Fade | Every roof under the pointer fades, as a camouflage net over a pillbox. Off: only the nearest does. | on |
 | Detected By Shows Once | The text that a vehicle has detected a man shows once, then not for 30 s. Off: for each vehicle. | on |
-| Ranger Tab in Classic | In Classic, the panel of a soldier under the pointer shows a tab if he has had Ranger Training. | off |
+| Ranger Tab in Classic | In Classic, the panel of a soldier under the pointer shows a tab if he has had Ranger Training. | on |

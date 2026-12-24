@@ -1,5 +1,22 @@
 # SNAFU changelog
 
+## 0.2.3
+
+- only Garands ping and throw out their clip when they run empty, and guns a mod bases on them. Any gun that holds 8 rounds did, which a mod's pistols, rifles and shotguns can
+- H-Hour brings its tanks: the switch is on now
+- the switches that start off were checked again against the game's own notes and code. These start on now:
+  - vehicles: Artillery Spares Close Vehicles, Classic Repairs Broken Parts, Fire Clears Open Vehicles, Heavy Hits Destroy at Once
+  - weapons: Bazooka Men Use Their Rifle, Flamethrower Before Reloading, Satchels Reach Into Trenches, Scoped Garand Without a Bolt
+  - soldiers: Hold Looted Contact Frags, Gunners Fire at Spotted Enemies
+  - skills and loot: AI Soldiers Keep Intel, Every Soldier Spots Mines, Defensive Positions Use The Shovel
+  - maps: No Bunkers at the Start Line, Equal Omaha Tank Traps
+  - others: Veteran Ribbon, Ranger Tab in Classic, Only Shell Carriers Drop Shells (the small rounds of jeep, M20, ambulance and ZB60 have a switch of their own, off)
+- Old Maps and New Maps change the spread of friendly artillery and air strikes by 10%, as their texts say (switch)
+- a concrete bunker falls in three blasts. One could bring all of it down (switch)
+- Secondary Duties and Butter Bar no longer cost all xp on D-Day, where the crate and the lieutenant never come (switch)
+- the squad screen shows the real jam chance. It was ten times too high
+- beside a mod that changes how soldiers are drawn, the game could crash when a 1st Division soldier fired a Leuchtpistole he had found, or a German who changed sides used a launcher
+
 ## 0.2.2
 
 - long texts are no longer pressed together until they can't be read. They get smaller letters and more lines instead: decorations, perks, names, weapons, statistics and event ribbons
