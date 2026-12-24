@@ -182,6 +182,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Johnson LMG in the Loot | The Johnson light machine gun turns up as a very rare Allied gun (1 in 200). |
 | Germans Use the Whole Depot | Germans at a supply depot can take all it holds, more of it later in the war, not just five items. |
 | Failed Fortify Costs Nothing | The skill is kept when a place cannot be fortified. Off: it is used up for nothing. |
+| Workshops Can Be Fortified | A sapper can fortify a workshop. Off: the game does not take it for a building. |
 | Trench Rank When Bar Is Full | A Trench promotion comes when the shown xp is reached. Off: it takes one point more. |
 | Assassination Works | Assassination triples the damage of the next hit in close combat. Off: the skill does nothing. |
 | Observers Use Their Gear | An observing man can fire flares, throw grenades and use launchers. Off: he never gets to it. |
@@ -207,6 +208,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | No Reroll After A Retreat | Tactical Advantage is locked after the first try, as its text says. Off: it is open once more. |
 | Rear Echelon Thins The Germans | Rear Echelon removes one German for each day behind. Off: it does nothing, as in the game. |
 | Your Mortars Hold Their Fire | In a counterattack only German mortars shell your line. Off: your own mortar men do it too. |
+| Workshops Cover Their Floor | On new maps a workshop gives cover up to its walls. Off: a strip along two walls gives none. |
 | Pinch Maneuver Removes Ten | Pinch Maneuver removes 10 fortifications. Off: it strips the map of sandbags and trenches, as in the game. |
 | Day Of Defeat Lowers Morale | Day of Defeat takes its 5 morale from the Germans. Off: they get the Allied bonus instead. |
 | No Gun At The D-Day Ramp | On D-Day the ZB60 and tobruks keep away from the ramp. Off: one can stand right beside it. |
@@ -270,6 +272,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Bazooka Men Use Their Rifle | Classic: bazooka men fire their rifle while they wait for the next rocket. |
 | Flamethrower Before Reloading | A man with a flamethrower uses it on enemies close by before he reloads or unjams his rifle. |
 | Satchels Reach Into Trenches | No trench or other cover saves a man from a satchel charge that goes off right beside him. |
+| Scoped Garand Without a Bolt | Scoped Garands handed out from now on fire as fast as other Garands. Off: like a bolt action. |
 
 ### Soldiers
 

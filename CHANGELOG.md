@@ -1,5 +1,14 @@
 # SNAFU changelog
 
+## 0.2.1
+
+- a sapper can fortify a workshop (switch)
+- a workshop on a new map gives cover up to its walls. Men along the top and bottom walls had none (switch)
+- the texts of a soldier's menu and of the bar also show over a vehicle or a man, not only over a house
+- a private's promotion says Private First Class, not Private
+- the gunner of a Pak 38, howitzer, M5, Nebelwerfer or Land Mattress turns with his gun instead of facing down the screen
+- new option, off at the start: Scoped Garand Without a Bolt
+
 ## 0.2.0
 
 Reports from five years of the game's bug channel, checked against Mud and Blood 1.0. All of it is fixes for the game as it is. Some change the balance: those are marked (switch) and can each be switched off in the options. Large changes and what the game may well mean are options that start off.

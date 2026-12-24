@@ -1,7 +1,7 @@
 #:schema https://gamiseus.github.io/schemas/qm.schema.json
 
 [manifest]
-version = "0.2.0"
+version = "0.2.1"
 
 [publish]
 repository = "MnB-Community/SNAFU"
@@ -191,6 +191,24 @@ root_capture = "at"
 position = "at"
 payload = '''
 player.deployedVehicles[i].tag == "pak36b" or player.deployedVehicles[i].tag == "priest" or ((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.flak30_gun) and player.deployedVehicles[i].tag == "flak30")) then'''
+times = 1
+
+# These guns turn as a whole, but their gunner is drawn at the angle of a turret they do not have,
+# which stays at zero. The game turns it along for the Pak 36 and others and forgot these.
+[[patches]]
+[patches.regex]
+id = "snafu:gunner_turns_with_gun"
+group = "Vehicles"
+target = "includes/ai.lua"
+pattern = '''(?P<at>player\.deployedVehicles\[i\]\.temporaryStop = player\.deployedVehicles\[i\]\.temporaryStop - dt)'''
+root_capture = "at"
+position = "at"
+payload = '''
+do
+  local gun = player.deployedVehicles[i]
+  if gun.tag == "pak38" or gun.tag == "germHowitzer" or gun.tag == "howitzer" or gun.tag == "m5" or gun.tag == "nebel" or gun.tag == "landMattress" then gun.turretCurrentAngle = gun.rotation end
+end
+player.deployedVehicles[i].temporaryStop = player.deployedVehicles[i].temporaryStop - dt'''
 times = 1
 
 # A vehicle destroyed by fragments is first moved off the map and then still checked for crewmen
@@ -3240,6 +3258,48 @@ payload = '''
 dude.bazooka > 0 and dude.zookTimer <= 0 and not ((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.bazooka_rifle) and zookSpam > 0) and randNbr(100) < (30+dude.xp/4)'''
 times = 1
 
+# The scoped Garand works its bolt after every shot, though it is the standard Garand with a scope
+# and the scoped G43 is semi-automatic. It may be meant that way, so this is an option.
+[[patches]]
+[patches.regex]
+id = "snafu:scoped_garand_semi"
+group = "Weapons"
+target = "includes/weapons.lua"
+pattern = '''(?P<at>weapon\[key\] = value[ \t]*\r?\n[ \t]*end)'''
+root_capture = "at"
+position = "at"
+payload = '''
+weapon[key] = value
+  end
+  if tag == "scopedGarand" and (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.scoped_garand_semi) then weapon.action = "semi" end'''
+times = 1
+
+# A sniper's rifle has to be a bolt action or the scoped G43 for him to hide again after a shot...
+[[patches]]
+[patches.regex]
+id = "snafu:scoped_garand_hides"
+group = "Weapons"
+target = "includes/ai.lua"
+pattern = '''(?P<at>soldier\.weapon\.tag ~= "shotgun"\) or soldier\.weapon\.tag == "scopedG43" then)'''
+root_capture = "at"
+position = "at"
+payload = '''
+soldier.weapon.tag ~= "shotgun") or soldier.weapon.tag == "scopedG43" or soldier.weapon.tag == "scopedGarand" then'''
+times = 1
+
+# ...and for his far kills to be told.
+[[patches]]
+[patches.regex]
+id = "snafu:scoped_garand_far_kill"
+group = "Weapons"
+target = "includes/urb_engine.lua"
+pattern = '''(?P<at>player\.deployedTroops\[idz\]\.weapon\.action == "bolt" or player\.deployedTroops\[idz\]\.weapon\.tag == "scopedG43"\) then)'''
+root_capture = "at"
+position = "at"
+payload = '''
+player.deployedTroops[idz].weapon.action == "bolt" or player.deployedTroops[idz].weapon.tag == "scopedG43" or player.deployedTroops[idz].weapon.tag == "scopedGarand") then'''
+times = 1
+
 # Reloading comes before everything else, so a man with an empty or jammed rifle sees to it while
 # the enemy stands in front of his flamethrower. He needs the rifle against vehicles, so this is an
 # option.
@@ -3771,6 +3831,57 @@ payload = '''
 "imoDebris"'''
 times = 1
 
+# The floor's cover ended 20 pixels short of the walls at the top and the bottom, so men who stood
+# along them had none.
+[[patches]]
+[patches.regex]
+id = "snafu:workshop_floor"
+group = "Maps"
+target = "includes/mapBuild.lua"
+pattern = '''name = "concrete"[ \t]*\r?\n(?:[^\n]*\n){2}[^\n]*buildings\]\.x -130[ \t]*\r?\n[^\n]*buildings\]\.y - (?P<at>90)[ \t]*\r?\n'''
+root_capture = "at"
+position = "at"
+payload = '(QM and QM.settings and QM.settings.snafu and QM.settings.snafu.workshop_floor and 110 or 90)'
+times = 1
+
+[[patches]]
+[patches.regex]
+id = "snafu:workshop_floor_length"
+group = "Maps"
+target = "includes/mapBuild.lua"
+pattern = '''name = "concrete"[ \t]*\r?\n(?:[^\n]*\n){5}[^\n]*\]\.width = 260[ \t]*\r?\n[^\n]*\]\.length =(?P<at>180)[ \t]*\r?\n'''
+root_capture = "at"
+position = "at"
+payload = ' (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.workshop_floor and 220 or 180)'
+times = 1
+
+# Only a click on a wooden floor counted as one in a building, so the workshop, whose floor is
+# concrete, could not be fortified although the game marks it as one that can.
+[[patches]]
+[patches.regex]
+id = "snafu:fortify_workshop"
+group = "Skills"
+target = "includes/urb_engine.lua"
+pattern = '''(?P<at>function fortify\(x,y\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+function onFortifiable(x, y)
+  if(insideBuilding2(x, y) ~= -1) then return true end
+  if not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.fortify_workshop) then return false end
+  for _, ground in ipairs(player.groundType) do
+    if(ground.cheeseID ~= nil and ground.radius == 0 and x > ground.x and x < ground.x + ground.width and y > ground.y and y < ground.y + ground.length) then
+      for _, place in ipairs(player.buildings) do
+        if(place.cheeseID == ground.cheeseID and place.fortifiable == "yes") then return true end
+      end
+    end
+  end
+  return false
+end
+
+function fortify(x,y)'''
+times = 1
+
 # The game said that the building was fortified and started the wait, even when nothing had been
 # done.
 [[patches]]
@@ -3782,7 +3893,7 @@ pattern = '''(?P<at>if\(insideBuilding2\(x\+player\.screenx, y\+player\.screeny\
 root_capture = "at"
 position = "at"
 payload = '''
-if(insideBuilding2(x+player.screenx, y+player.screeny) ~= -1 and (fortify(x+player.screenx,y+player.screeny) or not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.fortify_told))) then'''
+if(onFortifiable(x+player.screenx, y+player.screeny) and (fortify(x+player.screenx,y+player.screeny) or not (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.fortify_told))) then'''
 times = 1
 
 # Lets the function tell whether it found something to fortify.
@@ -4329,7 +4440,30 @@ payload = '''
 .rank+(player.deployedTroops[convertedId(id)].spec == "officer" and 5 or 1))]'''
 times = 3
 
-# The text of the promotion button names the officer's next rank as well.
+# The text of the promotion button named an enlisted rank for an officer, and for a private the rank
+# he already has: he becomes a private first class.
+[[patches]]
+[patches.regex]
+id = "snafu:next_rank_text"
+group = "Interface"
+target = "includes/urb_engine.lua"
+pattern = '''(?P<at>function rankTextSelector\(\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+function nextRankText()
+  local text, dude = _G[rankTextSelector()], player.deployedTroops[convertedId(specID)]
+  local name = string.match(text, "^Promote to ([^,:]+)")
+  local function rankOf(rank) return soldierRankTell({spec = dude.spec, faction = dude.faction, tag = dude.tag, rank = rank}) end
+  if(name and (dude.spec == "officer" or name == rankOf(dude.rank))) then
+    return "Promote to "..rankOf(dude.rank+1)..string.sub(text, #"Promote to " + #name + 1)
+  end
+  return text
+end
+
+function rankTextSelector()'''
+times = 1
+
 [[patches]]
 [patches.regex]
 id = "snafu:officer_next_rank_text"
@@ -4339,7 +4473,7 @@ pattern = '''(?P<at>_G\[rankTextSelector\(\)\]\))'''
 root_capture = "at"
 position = "at"
 payload = '''
-(_G[rankTextSelector()]:gsub("^Promote to %a+", player.deployedTroops[convertedId(specID)].spec == "officer" and "Promote to "..soldierRankTell({spec = "officer", rank = player.deployedTroops[convertedId(specID)].rank + 1}) or "%0")))'''
+nextRankText())'''
 times = 1
 
 # The sign that rises from a promoted officer in Classic.
@@ -4970,7 +5104,8 @@ payload = '''
 times = 1
 
 # The search for what is under the mouse stopped at the house, which comes earlier in the list and
-# has no text.
+# has no text. So it did at a man or a vehicle under a soldier's open menu or the bar, though the
+# click goes to the menu as well.
 [[patches]]
 [patches.regex]
 id = "snafu:skill_text_over_houses"
@@ -4984,7 +5119,19 @@ payload = '''
                 redText = 1
               end
             end
-            if(buttons[i].label ~= "buildingz") then break end'''
+            local under = buttons[i].label
+            local covered = under == "buildingz"
+            if(string.match(under, "^troop_") or string.match(under, "^veh_") or string.match(under, "^tipCuez")) then
+              for o=i+1, #buttons, 1 do
+                local b = buttons[o]
+                if(b.mouseOver == true and (string.match(b.label, "^specking_") or string.match(b.label, "^skill_") or string.match(b.label, "^%a+Select$") or string.match(b.label, "^playerSkill_") or string.match(b.label, "^icon_") or string.match(b.label, "^mnb2"))) then
+                  local bx, by = x, y
+                  if(__qm_point) then bx, by = __qm_point(b) end
+                  if(bx > b.X and bx < b.X + b.width and by > b.Y and by < b.Y + b.height) then covered = true break end
+                end
+              end
+            end
+            if(not covered) then break end'''
 times = 1
 
 # A new man between two maps gets a perk, one who came during the battle was forgotten.

@@ -995,6 +995,14 @@ description = "The skill is kept when a place cannot be fortified. Off: it is us
 submenu = "menu_on_skills"
 
 [[options]]
+id = "fortify_workshop"
+label = "Workshops Can Be Fortified"
+type = "checkbox"
+default = true
+description = "A sapper can fortify a workshop. Off: the game does not take it for a building."
+submenu = "menu_on_skills"
+
+[[options]]
 id = "trench_rank_reached"
 label = "Trench Rank When Bar Is Full"
 type = "checkbox"
@@ -1159,6 +1167,14 @@ label = "Your Mortars Hold Their Fire"
 type = "checkbox"
 default = true
 description = "In a counterattack only German mortars shell your line. Off: your own mortar men do it too."
+submenu = "menu_on_conditions"
+
+[[options]]
+id = "workshop_floor"
+label = "Workshops Cover Their Floor"
+type = "checkbox"
+default = true
+description = "On new maps a workshop gives cover up to its walls. Off: a strip along two walls gives none."
 submenu = "menu_on_conditions"
 
 [[options]]
@@ -1554,6 +1570,14 @@ label = "Satchels Reach Into Trenches"
 type = "checkbox"
 default = false
 description = "No trench or other cover saves a man from a satchel charge that goes off right beside him."
+submenu = "menu_off_weapons"
+
+[[options]]
+id = "scoped_garand_semi"
+label = "Scoped Garand Without a Bolt"
+type = "checkbox"
+default = false
+description = "Scoped Garands handed out from now on fire as fast as other Garands. Off: like a bolt action."
 submenu = "menu_off_weapons"
 
 [[options]]
