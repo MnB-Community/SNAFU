@@ -1,7 +1,7 @@
 #:schema https://gamiseus.github.io/schemas/qm.schema.json
 
 [manifest]
-version = "0.2.1"
+version = "0.2.2"
 
 [publish]
 repository = "MnB-Community/SNAFU"
@@ -177,6 +177,56 @@ root_capture = "at"
 position = "at"
 payload = '''
 if(math.abs((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.turret_guns_right) and math.deg(angleDiff(veh.turretTargetAngle, veh.turretCurrentAngle)) or (math.deg(veh.turretTargetAngle) - math.deg(veh.turretCurrentAngle))) < 1 ) then'''
+times = 1
+
+# A main gun is aimed only when its crew decides, every second or two, and the same moment asks whether
+# it already points there. A vehicle that drives across has always moved on by then. 0.5.3b did the
+# same, and it makes every tank deadlier, so it is an option.
+[[patches]]
+[patches.regex]
+id = "snafu:guns_follow_vehicles"
+group = "Vehicles"
+target = "includes/ai.lua"
+pattern = '''(?P<at>player\.deployedVehicles\[i\]\.reloadTimer = player\.deployedVehicles\[i\]\.reloadTimer - dt)'''
+root_capture = "at"
+position = "at"
+payload = '''
+player.deployedVehicles[i].reloadTimer = player.deployedVehicles[i].reloadTimer - dt
+if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.guns_follow_vehicles)) then followTarget(player.deployedVehicles[i], dt) end'''
+times = 1
+
+[[patches]]
+[patches.regex]
+id = "snafu:guns_follow_vehicles_aim"
+group = "Vehicles"
+target = "includes/ai.lua"
+pattern = '''(?P<at>function vehicleUpdate\(dt\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+--keeps a main gun on the vehicle it was last aimed at. it turns no faster than the game lets it
+function followTarget(veh, dt)
+if(veh.cannonAmmo <= 0 or veh.tag == "m20" or veh.maxRockets > 0 or veh.stunned > 0 or veh.noFireTimer > 0 or veh.hidden == 1) then return end
+if(veh.gunner <= 0 and (veh.driver <= 0 or (veh.turret == 1 and veh.tag ~= "m10"))) then return end
+local target = player.deployedVehicles[convertedId2(veh.targetPointer)]
+if(target == nil or target.dead ~= 0 or target.health <= 0) then return end
+local angle = normalizeAngle(math.atan2(veh.y - target.y, veh.x - target.x) + 1.5)
+if(veh.turret == 1) then
+veh.turretTargetAngle = angle
+elseif(veh.bodyGun == 1) then
+local diff = shortestAngleDiff(veh.rotation, angle)
+if(veh.moving == 0 and math.abs(diff) < math.rad(5)) then
+--small turns at once: the game's own turning would start and stop the track sound each time
+local step = veh.pivotSpeed * dt
+veh.rotation = normalizeAngle(veh.rotation + math.max(-step, math.min(step, diff)))
+veh.intendedRotation = veh.rotation
+else
+veh.intendedRotation = angle
+end
+end
+end
+
+function vehicleUpdate(dt)'''
 times = 1
 
 # The Flak 30 never fires. Its gun is fixed to the mount, but 1.0 no longer turns the gun with it,
@@ -8766,6 +8816,7 @@ pattern = '''local inset = s\.playerControlled == 1(?s:.*?)(?P<at>if length < 10
 root_capture = "at"
 position = "at"
 payload = '''
+wireRolls.ways[s] = nil
 if length < 10 then return end
 local kept = wireRolls.detours[s]
 if kept then
@@ -8787,7 +8838,8 @@ root_capture = "at"
 position = "at"
 payload = '''
 local wireRolls = setmetatable({}, {__mode="k"})
-wireRolls.detours = setmetatable({}, {__mode="k"})'''
+wireRolls.detours = setmetatable({}, {__mode="k"})
+wireRolls.ways = setmetatable({}, {__mode="k"})'''
 times = 1
 
 # The corner is noted when it is chosen, also one that goes around wire behind the fire.
@@ -8939,4 +8991,194 @@ position = "at"
 payload = '''
 if p.landed==1 and sector>s.sector then C.enter(p,sector) end
 if p.landed==1 and s.sector>1 and (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.mazocore_friends_arrive) then C.linkArrives(p,s) end'''
+times = 1
+
+# A text wider than its place was pressed together until it fitted, a long decoration to a third of
+# its width. Such a text now gets smaller letters and more lines. It is done where texts are drawn, so
+# it holds for every page, also for texts that come later.
+[[patches]]
+[patches.regex]
+id = "snafu:no_pressed_text"
+group = "Interface"
+target = "includes/trenchUI.lua"
+pattern = '''\n(?P<at>return UI)\s*$'''
+root_capture = "at"
+position = "at"
+payload = '''
+local made, laid = setmetatable({}, {__mode='k'}), setmetatable({}, {__mode='k'})
+local newFont, plainPrint = UI.font, g.print
+function UI.font(size, plain)
+  local f = newFont(size, plain)
+  made[f] = made[f] or {size, plain}
+  return f
+end
+--the largest letters with which it fits in w by h: font, scale, lines
+local function lay(str, font, w, h)
+  local of, split = made[font], nil
+  local f, scale, lines
+  for k = 100, 50, -5 do
+    f, scale = font, k/100
+    if of then f, scale = UI.font(math.max(11, math.floor(of[1]*k/100)), of[2]), 1 end
+    lines = select(2, f:getWrap(str, w/scale+1))
+    --where two full lines have no room, one of smaller letters looks better than two
+    if #lines*f:getHeight()*scale <= h and (#lines == 1 or k <= 60 or h >= 2*font:getHeight()) then
+      local whole = true
+      for i = 1, #lines-1 do
+        --a line that ends within a word. Chinese has no spaces and may break anywhere
+        if lines[i]:find('[%w%p]$') and not lines[i]:find('-$') then whole = false end
+      end
+      if whole then return {f, scale, lines} end
+      split = split or {f, scale, lines}
+    end
+  end
+  if split then return split end
+  local room = math.max(1, math.floor(h/(f:getHeight()*scale)))
+  for i = #lines, room+1, -1 do lines[i] = nil end
+  lines[room] = lines[room]:gsub('%s+$', '')..'...'
+  return {f, scale, lines}
+end
+--in the middle of the height h, from the left
+function UI.fitted(str, x, y, w, h, font, zoom)
+  zoom = zoom or 1
+  local known = laid[font]
+  if not known or known.n > 300 then known = {n=0}; laid[font] = known end
+  local key = str..'|'..math.floor(w)..'|'..math.floor(h)
+  local l = known[key]
+  if not l then l = lay(str, font, w, h); known[key], known.n = l, known.n+1 end
+  local f, scale, lines = l[1], l[2]*zoom, l[3]
+  local step = f:getHeight()*scale
+  local top = math.floor(y+(h*zoom-#lines*step)/2)
+  g.setFont(f)
+  for i, line in ipairs(lines) do plainPrint(line, x, math.floor(top+(i-1)*step), 0, scale, scale) end
+  g.setFont(font)
+end
+function g.print(str, x, y, r, sx, sy, ox, ...)
+  if ox or type(str) ~= 'string' or type(x) ~= 'number' or type(sx) ~= 'number' or type(sy) ~= 'number' or r ~= 0 or sx <= 0 or sx > sy*.995 then
+    return plainPrint(str, x, y, r, sx, sy, ox, ...)
+  end
+  --a sixth of a line above and below is free on the pages that press texts
+  local font = g.getFont()
+  local tall = font:getHeight()
+  UI.fitted(str, x, y-tall*sy*.17, font:getWidth(str)*sx/sy, tall*1.34, font, sy)
+end
+return UI'''
+times = 1
+
+# The place beside a single perk or decoration is higher than one line.
+[[patches]]
+[patches.regex]
+id = "snafu:no_pressed_text_badges"
+group = "Interface"
+target = "includes/squadMenu.lua"
+pattern = '''(?P<at>if label then line\(label,x\+w\+12,y\+\(h-20\)/2,284-w,font\(16,true\),hot and UI\.brass or white\) end)'''
+root_capture = "at"
+position = "at"
+payload = '''
+if label then UI.color(hot and UI.brass or white);UI.fitted(label,x+w+12,y,284-w,h,font(16,true)) end'''
+times = 1
+
+# In Mazocore an Allied soldier waits in a tree every so often "until the squad reaches him", as the
+# game's code says, but nothing ever told him that it had. He stayed there for good. Link Up's men have
+# the same wait and are let go; he now is by the same rule, also one the squad has already passed.
+[[patches]]
+[patches.regex]
+id = "snafu:mazocore_hidden_man"
+group = "Mazocore"
+target = "includes/mazocoreStream.lua"
+pattern = '''(?P<at>if s\.mazocoreWaiting and s\.playerControlled~=1 and math\.abs\(s\.x-front\)>400 then)'''
+root_capture = "at"
+position = "at"
+payload = '''
+if s.mazocoreWaiting and (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.mazocore_hidden_man) and Stream.reached(p,s,rear) then s.mazocoreWaiting=nil;s.patrolTimer=0 end
+    if s.mazocoreWaiting and s.playerControlled~=1 and math.abs(s.x-front)>400 then'''
+times = 1
+
+# Whether the squad has come to a man who waits alone. Link Up's and the bridge's have their own rules.
+[[patches]]
+[patches.regex]
+id = "snafu:mazocore_hidden_man_reached"
+group = "Mazocore"
+target = "includes/mazocoreStream.lua"
+pattern = '''(?P<at>function Stream\.update\(p\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+function Stream.reached(p,s,rear)
+  if s.tag~="allied" or s.faction~="allied" or s.playerControlled==1 or s.bridgeSoldier==1 or s.mazocoreLinkSector or s.health<=10 then return false end
+  if s.x<rear-400 then return true end
+  for i=1,6 do
+    local ally=p.deployedTroops[i]
+    if ally and ally.playerControlled==1 and ally.faction=="allied" and ally.dead~=1 and ally.health>10
+        and (ally.x-s.x)^2+(ally.y-s.y)^2<=400^2 then return true end
+  end
+  return false
+end
+function Stream.update(p)'''
+times = 1
+
+# A man too close to a fire steps to the clearest place 24 pixels around him, looked for on every frame.
+# Between fires the places on both sides are about as good, so he turned back and forth without end.
+# He now goes all the way to the one he chose, and stays where he is when none is better.
+[[patches]]
+[patches.regex]
+id = "snafu:fire_escape_pocket"
+group = "Soldiers"
+target = "includes/infantryHazards.lua"
+pattern = '''(?P<at>local bx, by, best\r?\n)  for n=0,15 do'''
+root_capture = "at"
+position = "at"
+payload = '''
+local bx, by, best = nil, nil, math.huge
+  for i=1,fires do
+    local b = blocks[i]
+    best = min(best, sqrt((x-b.x)^2+(y-b.y)^2)-b.radius)
+  end
+'''
+times = 1
+
+# The place he chose.
+[[patches]]
+[patches.regex]
+id = "snafu:fire_escape_kept"
+group = "Soldiers"
+target = "includes/infantryHazards.lua"
+pattern = '''(?P<at>local ex, ey = escape\(x,y,left,right\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+local way = wireRolls.ways[s]
+      local gone = way and (x-way.x)^2+(y-way.y)^2
+      if not gone or gone < 4 or gone > 676 then
+        local wx, wy = escape(x,y,left,right)
+        way = wx and {x=wx, y=wy}
+        wireRolls.ways[s] = way or nil
+      end
+      local ex, ey = way and way.x or false, way and way.y'''
+times = 1
+
+# The armor that lands on Omaha is German first. Stug and Tiger refuse to come that early, and the line
+# after them then changed another vehicle, or crashed when there was none.
+[[patches]]
+[patches.regex]
+id = "snafu:beach_armor"
+group = "Crashes"
+target = "includes/urb_engine.lua"
+pattern = '''function spawnBeachArmorz\(\)(?s:.*?)(?P<at>local dicer = randNbr\(7\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+local dicer, before = randNbr(7), #player.deployedVehicles'''
+times = 1
+
+# The same.
+[[patches]]
+[patches.regex]
+id = "snafu:beach_armor_came"
+group = "Crashes"
+target = "includes/urb_engine.lua"
+pattern = '''function spawnBeachArmorz\(\)(?s:.*?)(?P<at>player\.deployedVehicles\[#player\.deployedVehicles\]\.operationalTimer = 999)'''
+root_capture = "at"
+position = "at"
+payload = '''
+if(#player.deployedVehicles > before) then player.deployedVehicles[#player.deployedVehicles].operationalTimer = 999 end'''
 times = 1

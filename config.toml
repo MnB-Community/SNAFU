@@ -1330,6 +1330,14 @@ description = "Allies of a battle condition join when you enter its sector. Off:
 submenu = "menu_on_conditions"
 
 [[options]]
+id = "mazocore_hidden_man"
+label = "Mazocore Men in Trees Join"
+type = "checkbox"
+default = true
+description = "A lone ally hiding in the trees joins once you reach him. Off: he stays in his tree for good."
+submenu = "menu_on_conditions"
+
+[[options]]
 id = "menu_on_ribbons"
 label = "Ribbons"
 type = "submenu"
@@ -1479,6 +1487,14 @@ type = "checkbox"
 default = true
 description = "A downed man brought back with a med kit earns the Purple Heart, as from a medic."
 submenu = "menu_on_ribbons"
+
+[[options]]
+id = "guns_follow_vehicles"
+label = "Guns Follow Moving Vehicles"
+type = "checkbox"
+default = true
+description = "Main guns of both sides stay aimed at a vehicle that drives. Off: they rarely fire at one that crosses."
+submenu = "menu_off_vehicles"
 
 [[options]]
 id = "menu_off"

@@ -1,5 +1,13 @@
 # SNAFU changelog
 
+## 0.2.2
+
+- long texts are no longer pressed together until they can't be read. They get smaller letters and more lines instead: decorations, perks, names, weapons, statistics and event ribbons
+- Mazocore: a lone ally who waits in the trees joins once the squad reaches him. He stayed there for good (switch)
+- men in a gap between fires no longer turn back and forth on the spot. 0.2.0 had cured most cases of this
+- the armor that lands at Omaha could crash the game
+- new option, off at the start: Guns Follow Moving Vehicles. Main guns of both sides keep their aim on a vehicle that drives across their front, where they rarely got a shot off
+
 ## 0.2.1
 
 - a sapper can fortify a workshop (switch)

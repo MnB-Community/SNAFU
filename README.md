@@ -96,6 +96,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Pak 36 Saves Its Big Charge | A Pak 36 fires its shaped charge only at vehicles within 600 px. Off: at any target, men included. |
 | Broken Launchers Stop Firing | A Nebelwerfer or Land Mattress with its main gun inoperable is silent. Off: it fires on. |
 | Bullets Do Not Button Goliaths | Bullets that hit a Goliath do not hold it up, as nobody sits in it. Off: they stop it for 5 seconds. |
+| Guns Follow Moving Vehicles | Main guns of both sides stay aimed at a vehicle that drives. Off: they rarely fire at one that crosses. |
 
 ### Weapons
 
@@ -228,6 +229,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Germans on the Whole Map | With Hail Mary or Tactical Opportunity the Germans are spread over the new length of the map. |
 | No Trenches in Water | Your engineers cannot dig a trench in a river or pond. Off: they can, as in the game. |
 | Mazocore Friends Arrive With You | Allies of a battle condition join when you enter its sector. Off: they wait ahead among the Germans. |
+| Mazocore Men in Trees Join | A lone ally hiding in the trees joins once you reach him. Off: he stays in his tree for good. |
 
 ### Ribbons
 
