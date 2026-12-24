@@ -844,6 +844,14 @@ description = "Mud that puts out a fire gives the medal too, and its 50% to put 
 submenu = "menu_on_soldiers"
 
 [[options]]
+id = "classic_waves_ahead"
+label = "Classic Waves Stay Ahead"
+type = "checkbox"
+default = true
+description = "Classic waves appear ahead of your most forward soldier. Off: they can appear between him and your rear."
+submenu = "menu_on_soldiers"
+
+[[options]]
 id = "menu_on_skills"
 label = "Skills And Loot"
 type = "submenu"
@@ -1609,14 +1617,6 @@ label = "Hold Looted Contact Frags"
 type = "checkbox"
 default = false
 description = "In Classic your men keep looted contact frags until you order the throw with a right click."
-submenu = "menu_off_soldiers"
-
-[[options]]
-id = "waves_ahead"
-label = "Classic Waves Stay Ahead"
-type = "checkbox"
-default = false
-description = "Classic waves appear ahead of your most forward soldier, not of the last one who was spotted."
 submenu = "menu_off_soldiers"
 
 [[options]]

@@ -5785,8 +5785,9 @@ player.buildings[#player.buildings].x = (QM and QM.settings and QM.settings.snaf
 times = 1
 
 # The front line a wave is measured from only counts soldiers who were just spotted. If only a man
-# at the rear has fired, the wave can appear behind those further ahead. An option, since the same
-# front line steers much else.
+# at the rear has fired or bleeds, the wave appears behind those further ahead. The game's news say
+# that Germans do not appear behind your infantry. Only where Germans appear is changed, since the
+# same front line steers much else.
 [[patches]]
 [patches.regex]
 id = "snafu:waves_ahead"
@@ -5796,15 +5797,57 @@ pattern = '''(?P<at>function spawnMNB2Wave\(\))'''
 root_capture = "at"
 position = "at"
 payload = '''
-function spawnMNB2Wave()
-  local alliedFrontLine = alliedFrontLine
-  if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.waves_ahead) and player.mnb2SubGame ~= 8) then
-    local front = alliedFrontLine()
+function waveFrontLine()
+  local front = alliedFrontLine()
+  if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.classic_waves_ahead) and player.gameType == 1 and player.mnb2SubGame ~= 8) then
     for _, man in ipairs(player.deployedTroops) do
       if(man.faction == "allied" and man.health > 10 and man.bridgeSoldier == 0) then front = math.max(front, man.x) end
     end
-    alliedFrontLine = function() return front end
-  end'''
+  end
+  return front
+end
+
+function spawnMNB2Wave()
+  local alliedFrontLine = waveFrontLine'''
+times = 1
+
+# The same for the sniper blitz.
+[[patches]]
+[patches.regex]
+id = "snafu:waves_ahead_snipers"
+group = "Soldiers"
+target = "includes/mnb2.lua"
+pattern = '''function mnb2CreateSniperBossWave\(\)\s*(?P<at>local position = alliedFrontLine\(\) \+ 1500)'''
+root_capture = "at"
+position = "at"
+payload = '''
+local position = waveFrontLine() + 1500'''
+times = 1
+
+# The same for the assault on a squad that has grown too large.
+[[patches]]
+[patches.regex]
+id = "snafu:waves_ahead_assault"
+group = "Soldiers"
+target = "includes/mnb2.lua"
+pattern = '''\n[ \t]*(?P<at>frontalAssault\(alliedFrontLine\(\), squadSizer\(\)\*2\))'''
+root_capture = "at"
+position = "at"
+payload = '''
+frontalAssault(waveFrontLine(), squadSizer()*2)'''
+times = 1
+
+# The same for the combined force of late waves.
+[[patches]]
+[patches.regex]
+id = "snafu:waves_ahead_combined"
+group = "Soldiers"
+target = "includes/urb_engine.lua"
+pattern = '''function spawnCombinedForce\(\)(?s:.*?)(?P<at>local position = alliedFrontLine\(\) \+ 2000)'''
+root_capture = "at"
+position = "at"
+payload = '''
+local position = waveFrontLine() + 2000'''
 times = 1
 
 # The melee skill for the difficulty is written over the German's own skill, after the first blow

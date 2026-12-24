@@ -6,7 +6,8 @@
 - Mazocore: a lone ally who waits in the trees joins once the squad reaches him. He stayed there for good (switch)
 - men in a gap between fires no longer turn back and forth on the spot. 0.2.0 had cured most cases of this
 - the armor that lands at Omaha could crash the game
-- new option, off at the start: Guns Follow Moving Vehicles. Main guns of both sides keep their aim on a vehicle that drives across their front, where they rarely got a shot off
+- Classic: Germans no longer appear between your front line and the men behind it. A wave was measured from the last man who was spotted, which could be an officer at the rear. Classic Waves Stay Ahead is on now, and also covers the sniper blitz, the combined force and the assault on a squad that is too large (switch)
+- new option, on at the start: Guns Follow Moving Vehicles. Main guns of both sides keep their aim on a vehicle that drives across their front, where they rarely got a shot off
 
 ## 0.2.1
 

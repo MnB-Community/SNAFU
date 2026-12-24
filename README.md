@@ -160,6 +160,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | No Extinguishing Through Walls | An extinguisher only puts out fires and men in its line of sight, as a blast only hurts those. |
 | Downed Men Burn Lying Down | A downed man who catches fire stays down, instead of getting up and running about in flames. |
 | Bacon Strips Work | Mud that puts out a fire gives the medal too, and its 50% to put himself out works, once per fire. |
+| Classic Waves Stay Ahead | Classic waves appear ahead of your most forward soldier. Off: they can appear between him and your rear. |
 
 ### Skills And Loot
 
@@ -281,7 +282,6 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Option | What it does |
 |---|---|
 | Hold Looted Contact Frags | In Classic your men keep looted contact frags until you order the throw with a right click. |
-| Classic Waves Stay Ahead | Classic waves appear ahead of your most forward soldier, not of the last one who was spotted. |
 | Gunners Fire at Spotted Enemies | Machine gunners of both sides fire at spotted enemies up to 1280 px, as all others do, also at night. |
 
 ### Skills And Loot
