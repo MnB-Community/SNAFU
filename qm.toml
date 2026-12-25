@@ -10244,3 +10244,56 @@ player.gainz<300) then
 elseif(player.gainz<320) then
   return "Magdeburg Corridor"'''
 times = 1
+
+# One kind of debris of the Stuart has no newPart of its own: it takes over the piece thrown before it,
+# which is then on the list twice, flies and fades at double speed and is one piece less.
+[[patches]]
+[patches.regex]
+id = "snafu:debris_own_piece"
+group = "Vehicles"
+target = "includes/urb_engine.lua"
+priority = 1000
+pattern = '''function stuartExplo\(veh, explo\)[^\n]*\n(?:(?:[^\nf]|f[^\nu])[^\n]*\n|\n)*?[^\n]*?(?P<at>addParticle\(newPart, "stuart_debris5")'''
+root_capture = "at"
+position = "before"
+payload = "newPart = {} "
+times = 1
+
+# The same for the Sherman.
+[[patches]]
+[patches.regex]
+id = "snafu:debris_own_piece_sherman"
+group = "Vehicles"
+target = "includes/urb_engine.lua"
+priority = 1000
+pattern = '''function shermanExplo\(veh, explo\)[^\n]*\n(?:(?:[^\nf]|f[^\nu])[^\n]*\n|\n)*?[^\n]*?(?P<at>addParticle\(newPart, "sherman_debris5")'''
+root_capture = "at"
+position = "before"
+payload = "newPart = {} "
+times = 1
+
+# The same for the Greyhound, whose four pieces are all one.
+[[patches]]
+[patches.regex]
+id = "snafu:debris_own_piece_greyhound"
+group = "Vehicles"
+target = "includes/urb_engine.lua"
+priority = 1000
+pattern = '''function greyHoundExplo\(veh, explo\)[^\n]*\n(?:(?:[^\nf]|f[^\nu])[^\n]*\n|\n)*?[^\n]*?(?P<at>addParticle\(newPart, "greyHound_debris5")'''
+root_capture = "at"
+position = "before"
+payload = "newPart = {} "
+times = 1
+
+# The same for the M20, whose four pieces are all one.
+[[patches]]
+[patches.regex]
+id = "snafu:debris_own_piece_m20"
+group = "Vehicles"
+target = "includes/urb_engine.lua"
+priority = 1000
+pattern = '''function m20Explo\(veh, explo\)[^\n]*\n(?:(?:[^\nf]|f[^\nu])[^\n]*\n|\n)*?[^\n]*?(?P<at>addParticle\(newPart, "greyHound_debris5")'''
+root_capture = "at"
+position = "before"
+payload = "newPart = {} "
+times = 1

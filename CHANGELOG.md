@@ -13,6 +13,7 @@
 - soldiers away from the screen no longer fall again and again on a slope (switch)
 - with Hail Mary or Tactical Opportunity the special German squads are spread over the new length of the map too (switch)
 - a destroyed M20 leaves its own wreck, not a Greyhound's
+- a destroyed Stuart, Sherman, Greyhound or M20 throws all of its debris. One kind of piece replaced the one before it and flew at twice the speed or more
 - the memorial, the Campaign Star and the Steam status name the Magdeburg Corridor
 - Classic: letting go of the right Ctrl key ends assigning groups
 - QuarterMaster's own map layers, prone weapons, stopped bullets and taller maps work fully beside SNAFU
