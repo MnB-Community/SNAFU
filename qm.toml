@@ -1,7 +1,7 @@
 #:schema https://gamiseus.github.io/schemas/qm.schema.json
 
 [manifest]
-version = "0.2.4"
+version = "0.2.5"
 
 [publish]
 repository = "MnB-Community/SNAFU"
@@ -3910,27 +3910,22 @@ payload = '''
 times = 1
 
 # The floor's cover ended 20 pixels short of the walls at the top and the bottom, so men who stood
-# along them had none.
+# along them had none. The game's own numbers stay as they are: a mod that changes them finds them
+# in any load order, and its floor is left alone.
 [[patches]]
 [patches.regex]
 id = "snafu:workshop_floor"
 group = "Maps"
 target = "includes/mapBuild.lua"
-pattern = '''name = "concrete"[ \t]*\r?\n(?:[^\n]*\n){2}[^\n]*buildings\]\.x -130[ \t]*\r?\n[^\n]*buildings\]\.y - (?P<at>90)[ \t]*\r?\n'''
+pattern = '''function createWorkshop\(\)(?s:.*?)(?P<at>player\.groundType\[#player\.groundType\]\.offSet = 0)'''
 root_capture = "at"
 position = "at"
-payload = '(QM and QM.settings and QM.settings.snafu and QM.settings.snafu.workshop_floor and 110 or 90)'
-times = 1
-
-[[patches]]
-[patches.regex]
-id = "snafu:workshop_floor_length"
-group = "Maps"
-target = "includes/mapBuild.lua"
-pattern = '''name = "concrete"[ \t]*\r?\n(?:[^\n]*\n){5}[^\n]*\]\.width = 260[ \t]*\r?\n[^\n]*\]\.length =(?P<at>180)[ \t]*\r?\n'''
-root_capture = "at"
-position = "at"
-payload = ' (QM and QM.settings and QM.settings.snafu and QM.settings.snafu.workshop_floor and 220 or 180)'
+payload = '''
+if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.workshop_floor) and player.groundType[#player.groundType].length == 180) then
+        player.groundType[#player.groundType].y = player.groundType[#player.groundType].y - 20
+        player.groundType[#player.groundType].length = 220
+      end
+      player.groundType[#player.groundType].offSet = 0'''
 times = 1
 
 # Only a click on a wooden floor counted as one in a building, so the workshop, whose floor is
@@ -5882,30 +5877,39 @@ times = 1
 
 # The melee skill for the difficulty is written over the German's own skill, after the first blow
 # has already read the old one. So the first blow goes without it and he shoots with it for the
-# rest of the battle. An option, since it changes the odds of both.
+# rest of the battle. An option, since it changes the odds of both. The game's lines stay as they
+# are, for a mod that changes them: his own skill is kept here and given back below.
 [[patches]]
 [patches.regex]
 id = "snafu:melee_skill"
 group = "Soldiers"
 target = "includes/urb_engine.lua"
-pattern = '''(?P<at>      attacker\.skill = 30 \+ \(player\.diff \* 15\))'''
+pattern = '''(?P<at>local dSkill = defender\.skill)'''
 root_capture = "at"
 position = "at"
 payload = '''
-      if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.melee_skill)) then aSkill = 30 + (player.diff * 15) else attacker.skill = 30 + (player.diff * 15) end'''
+local dSkill = defender.skill
+    local aOwnSkill, dOwnSkill = attacker.skill, defender.skill'''
 times = 1
 
-# The same for a German who is attacked.
+# The blow gets what the game wrote, the German his own skill back.
 [[patches]]
 [patches.regex]
-id = "snafu:melee_skill_defender"
+id = "snafu:melee_skill_kept"
 group = "Soldiers"
 target = "includes/urb_engine.lua"
-pattern = '''(?P<at>      defender\.skill = 30 \+ \(player\.diff \* 15\))'''
+pattern = '''(?P<at>local obstruction = checkObstruction\(attacker\))'''
 root_capture = "at"
 position = "at"
 payload = '''
-      if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.melee_skill)) then dSkill = 30 + (player.diff * 15) else defender.skill = 30 + (player.diff * 15) end'''
+if((QM and QM.settings and QM.settings.snafu and QM.settings.snafu.melee_skill) and aOwnSkill and dOwnSkill) then
+      if(attacker.skill ~= aOwnSkill) then
+        if(attacker.spec ~= "commando") then aSkill = attacker.skill end
+        attacker.skill = aOwnSkill
+      end
+      if(defender.skill ~= dOwnSkill) then dSkill, defender.skill = defender.skill, dOwnSkill end
+    end
+    local obstruction = checkObstruction(attacker)'''
 times = 1
 
 # It was built with the floor of a wooden bunker, which does not stop sight, and with a name the

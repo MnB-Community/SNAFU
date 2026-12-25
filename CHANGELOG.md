@@ -1,5 +1,9 @@
 # SNAFU changelog
 
+## 0.2.5
+
+- the workshop's cover and the Germans' melee skill no longer depend on the load order beside a mod that fixes the same. With SNAFU first and its switch off, that mod's fix was lost
+
 ## 0.2.4
 
 - Classic: a retreat could end on the Campaign's Mission Successful page instead of Classic's result, and win your last mission again, with its xp and days
