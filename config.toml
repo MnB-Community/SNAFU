@@ -226,7 +226,7 @@ id = "second_turret_friends"
 label = "Halftracks Spare Friends"
 type = "checkbox"
 default = true
-description = "A halftrack's second gun never fires at its own men. Off: it can when the target changes."
+description = "A halftrack's second gun never fires at its own side. Off: it can when the target changes."
 submenu = "menu_on_vehicles"
 
 [[options]]
@@ -736,7 +736,7 @@ id = "ss_get_their_guns"
 label = "SS Men Get Their Own Guns"
 type = "checkbox"
 default = true
-description = "SS men get the machine guns and G43s rolled for them. Off: the last man on the map does."
+description = "SS men, officers and the Volkssturm get the guns rolled for them. Off: the last man on the map does."
 submenu = "menu_on_soldiers"
 
 [[options]]
@@ -825,6 +825,14 @@ label = "Zombies Do Not Shoot Vehicles"
 type = "checkbox"
 default = true
 description = "Zombies walk up to vehicles. Off: they fire rifles, grenades and Panzerfausts at them."
+submenu = "menu_on_soldiers"
+
+[[options]]
+id = "steps_off_screen"
+label = "Slopes Away From the Screen"
+type = "checkbox"
+default = true
+description = "Soldiers away from the screen get up slopes too. Off: they fall again and again."
 submenu = "menu_on_soldiers"
 
 [[options]]

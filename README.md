@@ -5,6 +5,8 @@ Unofficial fixes for bugs in Mud and Blood itself, made by the community. Needs 
 
 Everything here is a fix for the game as it is: no new content. Some of the fixes change the balance, since a gun that fires again is felt in battle. Each of those has its own switch, so you can turn it on or off. Each fix goes away once the game has its own.
 
+It can stand anywhere in your load order: its fixes always run after the changes of your other mods. Where a mod has changed the same line, the mod's version stays.
+
 The fixes players notice most. Version 0.2.0 has more than 200; the [changelog](CHANGELOG.md) lists them all.
 
 | Fix | Since | What was wrong |
@@ -73,7 +75,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Vehicles Keep Their Roer Bank | At the Roer, a vehicle picks one bank and stays on it. Off: it changes banks at random, as in the game. |
 | Vehicle MG Kills Are Counted | A wounded man killed by a vehicle's machine gun leaves a body and counts. Off: he vanishes. |
 | Blown Apart Officers Give XP | An officer blown apart by a vehicle's machine gun gives his experience. Off: nothing. |
-| Halftracks Spare Friends | A halftrack's second gun never fires at its own men. Off: it can when the target changes. |
+| Halftracks Spare Friends | A halftrack's second gun never fires at its own side. Off: it can when the target changes. |
 | Rocket Launchers Need a Crew | A Nebelwerfer or Land Mattress without a crew does not fire at vehicles. Off: it does. |
 | Converted Halftrack Has No MG | A converted halftrack takes no gunner for the machine gun it gave up. Off: he gets in and fires it. |
 | M20 and Flak 30 Main Gun | M20 and Flak 30 have no main gun to lose. Off: it is reported destroyed while they fire on. |
@@ -146,7 +148,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | Burnt Men Count | Men who burn to death count as kills and casualties. Off: nobody counts them. |
 | Observers Reload | A man at an observation post reloads and clears jams. Off: he never finishes. |
 | Blitz Snipers Stay Snipers | Classic's SS and Fallschirmjager blitzes keep their snipers. Off: they get other guns. |
-| SS Men Get Their Own Guns | SS men get the machine guns and G43s rolled for them. Off: the last man on the map does. |
+| SS Men Get Their Own Guns | SS men, officers and the Volkssturm get the guns rolled for them. Off: the last man on the map does. |
 | Burning Stops Reloading | A man set on fire while reloading burns at once. Off: he reloads first, unharmed. |
 | Frangible Wounds Are Treated | Bleeding from frangible rounds ends with the mission. Off: it goes on in the next one. |
 | Replacements Have A Perk | Replacements who come during a battle have a perk like all others. Off: they have none. |
@@ -158,6 +160,7 @@ In the game under **Mods > Settings**, or on the mod's Options tab in the launch
 | AT Men Also Fight Infantry | AT men fight infantry while a vehicle is near but out of sight. Off: they stand idle. |
 | Snipers Pick Your Veterans | German snipers aim at the most experienced soldier they see. Off: at the first one in the list. |
 | Zombies Do Not Shoot Vehicles | Zombies walk up to vehicles. Off: they fire rifles, grenades and Panzerfausts at them. |
+| Slopes Away From the Screen | Soldiers away from the screen get up slopes too. Off: they fall again and again. |
 | Melee Leaves Gun Skill Alone | The skill Germans fight hand to hand with counts from the first blow and no longer changes their aim. |
 | Panicking Men Run Back | A panicking man runs back from where he stands. Off: he may run on towards the enemy. |
 | No Fire at Men Blown Apart | Soldiers stop firing at a man who was blown apart. Off: they fire at the bottom of the map. |

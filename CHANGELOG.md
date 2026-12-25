@@ -1,5 +1,22 @@
 # SNAFU changelog
 
+## 0.2.6
+
+- works beside other mods in any load order. Every fix now runs after the other mods' changes, wherever SNAFU stands in the list, so none of them loses a change to SNAFU any more, with the fix switched on or off. When a mod has changed the same line itself, its version stays
+- more fixes hold beside mods that change the code around them
+- a fix can no longer land in the wrong function when another mod has changed its line, and one that needs several changes no longer runs with only some of them, which could crash the game
+- machine guns rolled for officers and Volkssturm men no longer go to another soldier, as those of the SS already didn't (switch)
+- the Luftwaffe squads of a battle condition can carry a Fliegerfaust too (switch)
+- a halftrack's second gun no longer turns on its own vehicles in the middle of a burst (switch)
+- a barn, a workshop or a Magdeburg house can be fortified without stopping the game, and the fortified box car is drawn on its wagon. QuarterMaster did this until now
+- smoke grenades, molotovs and Blendkorper no longer crash the game on a map without any craters or wrecks, and are as loud as they are near
+- soldiers away from the screen no longer fall again and again on a slope (switch)
+- with Hail Mary or Tactical Opportunity the special German squads are spread over the new length of the map too (switch)
+- a destroyed M20 leaves its own wreck, not a Greyhound's
+- the memorial, the Campaign Star and the Steam status name the Magdeburg Corridor
+- Classic: letting go of the right Ctrl key ends assigning groups
+- QuarterMaster's own map layers, prone weapons, stopped bullets and taller maps work fully beside SNAFU
+
 ## 0.2.5
 
 - the workshop's cover and the Germans' melee skill no longer depend on the load order beside a mod that fixes the same. With SNAFU first and its switch off, that mod's fix was lost
