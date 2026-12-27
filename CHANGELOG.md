@@ -1,5 +1,9 @@
 # SNAFU changelog
 
+## 0.2.7
+
+- brings a compatibility file for Mud and Blood Co-op, for versions of it that load such files: teammates' soldiers go where they are sent while the host has SNAFU. Beyond some 100 pixels the order was lost on the host, so on the teammate's screen they set off and slid back
+
 ## 0.2.6
 
 - works beside other mods in any load order. Every fix now runs after the other mods' changes, wherever SNAFU stands in the list, so none of them loses a change to SNAFU any more, with the fix switched on or off. When a mod has changed the same line itself, its version stays

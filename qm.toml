@@ -8,12 +8,20 @@
 #   file says so with requires.
 
 [manifest]
-version = "0.2.6"
+version = "0.2.7"
 
 [publish]
 repository = "MnB-Community/SNAFU"
 asset = "SNAFU.zip"
 summary = "Unofficial community fixes for bugs in Mud and Blood itself. Fixes that change the balance can each be switched off."
+
+# Fixes stay fixes of the game. What another mod needs beside one of them goes in compat/, in a file
+# that mod loads itself.
+[[patches]]
+[patches.module]
+source = "compat/mnb_coop.lua"
+before = "main.lua"
+name = "coop_compat/snafu"
 
 # A soldier the player does not control who picks up actionable intel gets an alarm kit. The lines
 # are a copy of the alarm kit's ("just something funky in the code", urb). On, he carries the intel
