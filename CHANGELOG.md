@@ -1,5 +1,15 @@
 # SNAFU changelog
 
+## 0.2.8
+
+- Mud and Blood Co-op: when the host pauses, teammates no longer hear the background start over and other sounds play again. Works with every version of the co-op
+- the compatibility file for Mud and Blood Co-op covers five more fixes, for versions of it that load such files:
+  - turrets of German tanks that come from the left look towards your squad while they have no target. They looked away from it
+  - announcements no longer lie over each other on teammates' screens
+  - a Hold starts without the tanks of an assault again
+  - teammates see the right day on the page of a won war
+  - held keys no longer go on repeating after a click on one of the co-op's tabs while a soldier is renamed
+
 ## 0.2.7
 
 - brings a compatibility file for Mud and Blood Co-op, for versions of it that load such files: teammates' soldiers go where they are sent while the host has SNAFU. Beyond some 100 pixels the order was lost on the host, so on the teammate's screen they set off and slid back

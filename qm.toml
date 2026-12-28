@@ -8,7 +8,7 @@
 #   file says so with requires.
 
 [manifest]
-version = "0.2.7"
+version = "0.2.8"
 
 [publish]
 repository = "MnB-Community/SNAFU"
@@ -7012,6 +7012,7 @@ times = 1
 
 # Planes and shells stand still in a pause, but their sounds played on to the end. After the pause
 # the plane came in silently. Sounds that repeat, such as rain, have no place to lose and play on.
+# love.audio.play, since mods that share a battle send every sound:play to the other players.
 [[patches]]
 [patches.regex]
 id = "snafu:pause_holds_sounds"
@@ -7026,7 +7027,7 @@ vehicleSound(vehicle)
   end
   Pause.held={}
   for _,sound in ipairs(love.audio.pause()) do
-    if sound:isLooping() then sound:play() else table.insert(Pause.held,sound) end
+    if sound:isLooping() then love.audio.play(sound) else table.insert(Pause.held,sound) end
   end'''
 times = 1
 
@@ -7044,7 +7045,7 @@ position = "at"
 payload = '''
 butCpt=.1
   for _,sound in ipairs(Pause.held or {}) do
-    if sound:tell()>0 then sound:play() end
+    if sound:tell()>0 then love.audio.play(sound) end
   end
   Pause.held=nil'''
 times = 1
