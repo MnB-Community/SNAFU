@@ -8,7 +8,7 @@
 #   file says so with requires.
 
 [manifest]
-version = "0.2.8"
+version = "0.2.9"
 
 [publish]
 repository = "MnB-Community/SNAFU"

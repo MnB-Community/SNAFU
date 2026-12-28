@@ -1,5 +1,9 @@
 # SNAFU changelog
 
+## 0.2.9
+
+- the switch Guns Follow Moving Vehicles is under Balance Fixes, with the others that start on. It was in the menu whose switches all start off
+
 ## 0.2.8
 
 - Mud and Blood Co-op: when the host pauses, teammates no longer hear the background start over and other sounds play again. Works with every version of the co-op

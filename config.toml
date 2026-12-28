@@ -438,6 +438,14 @@ description = "Half the direct hits by howitzer shells, AT mines and precision s
 submenu = "menu_on_vehicles"
 
 [[options]]
+id = "guns_follow_vehicles"
+label = "Guns Follow Moving Vehicles"
+type = "checkbox"
+default = true
+description = "Main guns of both sides stay aimed at a vehicle that drives. Off: they rarely fire at one that crosses."
+submenu = "menu_on_vehicles"
+
+[[options]]
 id = "menu_on_weapons"
 label = "Weapons"
 type = "submenu"
@@ -1663,14 +1671,6 @@ type = "checkbox"
 default = true
 description = "A downed man brought back with a med kit earns the Purple Heart, as from a medic."
 submenu = "menu_on_ribbons"
-
-[[options]]
-id = "guns_follow_vehicles"
-label = "Guns Follow Moving Vehicles"
-type = "checkbox"
-default = true
-description = "Main guns of both sides stay aimed at a vehicle that drives. Off: they rarely fire at one that crosses."
-submenu = "menu_off_vehicles"
 
 [[options]]
 id = "menu_off"
