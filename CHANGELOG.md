@@ -1,5 +1,12 @@
 # SNAFU changelog
 
+## 0.3.0
+
+- for Mud and Blood 1.0b, which didn't start with 0.2.9. For 1.0 and 1.0a, stay on 0.2.9
+- 1.0b fixes 323 of the 344 bugs itself, so those fixes and their switches are gone. The 21 that are left are about loot
+- the switches are in one menu now, Balance Fixes, and keep what you set
+- the compatibility file for Mud and Blood Co-op is gone with the fixes it was for
+
 ## 0.2.9
 
 - the switch Guns Follow Moving Vehicles is under Balance Fixes, with the others that start on. It was in the menu whose switches all start off

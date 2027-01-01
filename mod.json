@@ -3,8 +3,8 @@
   "schema_version": 1,
   "id": "snafu",
   "name": "SNAFU",
-  "version": "0.2.9",
-  "game_version": ">=1.0",
+  "version": "0.3.0",
+  "game_version": ">=1.0b",
   "load_priority": 1000,
   "authors": [
     "MnB Community"
